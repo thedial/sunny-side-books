@@ -22,33 +22,35 @@
    "season": "fall"
   },
   "p1": {
-   "scene": "yard",
+   "scene": "pond",
    "text": "It's Thanksgiving on Sunny Side Farm! The leaves are red and gold. {kid} and {grownup1} go help. [siblings: And {siblings} too!]",
    "actors": [
-    {"who": "person", "slot": "grownup1", "x": 760, "y": 960, "s": 0.9},
-    {"who": "person", "slot": "kid", "x": 920, "y": 975, "s": 1},
-    {"who": "siblings", "slot": "siblings", "x": 1210, "y": 935, "gap": 110, "w": 300, "s": 0.85}
+    {"who": "person", "slot": "grownup1", "x": 300, "y": 960, "s": 0.9},
+    {"who": "person", "slot": "kid", "x": 460, "y": 975, "s": 1},
+    {"who": "siblings", "slot": "siblings", "x": 1180, "y": 945, "gap": 110, "w": 300, "s": 0.85}
    ],
    "find": [
     [
-     "ladybug"
+     "ladybug",
+     1450,
+     600
     ]
    ],
    "next": "p2",
    "season": "fall"
   },
   "p2": {
-   "scene": "meadow",
+   "scene": "garden",
    "text": "Let's pick pumpkins! Big and round and orange. One, two, three pumpkins. Tap them and count!",
    "actors": [
-    {"who": "pumpkin", "x": 560, "y": 960, "s": 1},
-    {"who": "pumpkin", "x": 760, "y": 975, "s": 1.15},
-    {"who": "pumpkin", "x": 960, "y": 960, "s": 0.95},
-    {"who": "person", "slot": "kid", "x": 1280, "y": 975, "s": 1},
+    {"who": "pumpkin", "x": 420, "y": 975, "s": 1},
+    {"who": "pumpkin", "x": 640, "y": 985, "s": 1.15},
+    {"who": "pumpkin", "x": 860, "y": 975, "s": 0.95},
+    {"who": "person", "slot": "kid", "x": 1110, "y": 975, "s": 1},
     {
      "who": "person",
      "slot": "grownup2",
-     "x": 1440,
+     "x": 1270,
      "y": 960,
      "s": 0.9,
      "else": {
@@ -64,23 +66,22 @@
      "ladybug"
     ]
    ],
-   "next": "p3",
-   "season": "fall"
+   "next": "p3"
   },
   "p3": {
-   "scene": "yard",
+   "scene": "barn",
    "text": "Who is playing peekaboo behind the hay? <b>Gobble, gobble!</b> Lift the hay and see!",
    "actors": [
-    {"who": "hen", "x": 520, "y": 950, "s": 0.8}
+    {"who": "hen", "x": 360, "y": 950, "s": 0.8}
    ],
    "flaps": [
     {
      "type": "hay",
-     "x": 1000,
+     "x": 760,
      "y": 970,
-     "w": 320,
-     "h": 170,
-     "hide": {"who": "turkey", "s": 0.8, "dx": -10},
+     "w": 250,
+     "h": 150,
+     "hide": {"who": "turkey", "s": 0.75, "dx": -6},
      "say": "It's Turkey! Hello, Turkey!",
      "peek": "GOBBLE GOBBLE!"
     }
@@ -93,30 +94,30 @@
      "ladybug"
     ]
    ],
-   "next": "p4",
-   "season": "fall"
+   "next": "p4"
   },
   "p4": {
-   "scene": "barn",
+   "scene": "yard",
    "text": "Thank you, hens, for the eggs! Thank you, Cow, for the milk! Tap them and say thank you.",
    "actors": [
-    {"who": "cow", "x": 470, "y": 960, "s": 0.85},
-    {"who": "hen", "x": 900, "y": 950, "s": 0.8},
-    {"who": "hen", "x": 1080, "y": 965, "s": 0.8},
-    {"who": "person", "slot": "kid", "x": 1340, "y": 975, "s": 1}
+    {"who": "cow", "x": 620, "y": 965, "s": 0.85},
+    {"who": "hen", "x": 930, "y": 950, "s": 0.8},
+    {"who": "hen", "x": 1100, "y": 965, "s": 0.8},
+    {"who": "person", "slot": "kid", "x": 1330, "y": 975, "s": 1}
    ],
    "find": [
     [
      "ladybug"
     ]
    ],
-   "next": "p5"
+   "next": "p5",
+   "season": "fall"
   },
   "p5": {
-   "scene": "yard",
+   "scene": "pond",
    "text": "Tonight is the big dinner! What should {kid} help with? Pumpkin pie, or carrots?",
    "actors": [
-    {"who": "person", "slot": "kid", "x": 800, "y": 975, "s": 1}
+    {"who": "person", "slot": "kid", "x": 420, "y": 975, "s": 1}
    ],
    "choice": {
     "options": [
@@ -147,20 +148,19 @@
    "season": "fall"
   },
   "c1": {
-   "scene": "yard",
+   "scene": "barn",
    "text": "{grownup1} and {kid} make a pumpkin pie. Stir, stir, stir! <b>Yum!</b>",
    "actors": [
-    {"who": "person", "slot": "grownup1", "x": 560, "y": 960, "s": 0.9},
-    {"who": "pie", "x": 800, "y": 960, "s": 1.2},
-    {"who": "person", "slot": "kid", "x": 1040, "y": 975, "s": 1}
+    {"who": "person", "slot": "grownup1", "x": 420, "y": 960, "s": 0.9},
+    {"who": "pie", "x": 680, "y": 960, "s": 1.2},
+    {"who": "person", "slot": "kid", "x": 920, "y": 975, "s": 1}
    ],
    "find": [
     [
      "ladybug"
     ]
    ],
-   "next": "feast",
-   "season": "fall"
+   "next": "feast"
   },
   "c2": {
    "scene": "meadow",
@@ -193,33 +193,37 @@
     {"who": "pumpkin", "x": 830, "y": 825, "s": 0.7},
     {"who": "carrot", "x": 1000, "y": 825},
     {"who": "person", "slot": "kid", "x": 1240, "y": 975, "s": 1},
-    {"who": "person", "slot": "grownup2", "x": 1390, "y": 960, "s": 0.9},
-    {"who": "pet", "slot": "pet", "x": 1520, "y": 975, "s": 0.7}
+    {"who": "person", "slot": "grownup2", "x": 1370, "y": 960, "s": 0.9},
+    {"who": "pet", "slot": "pet", "x": 1490, "y": 975, "s": 0.65}
    ],
    "find": [
     [
-     "ladybug"
+     "ladybug",
+     1180,
+     700
     ]
    ],
    "next": "thanks",
    "season": "fall"
   },
   "thanks": {
-   "scene": "yard",
+   "scene": "meadow",
    "text": "Thank you for our food, our farm, and {kid}! [siblings: And {siblings}!] What are <b>you</b> thankful for?",
    "actors": [
-    {"who": "person", "slot": "grownup1", "x": 600, "y": 960, "s": 0.95},
-    {"who": "person", "slot": "kid", "x": 780, "y": 975, "s": 1.05},
-    {"who": "person", "slot": "grownup2", "x": 960, "y": 960, "s": 0.95},
-    {"who": "siblings", "slot": "siblings", "x": 330, "y": 945, "gap": 110, "w": 300, "s": 0.85},
-    {"who": "lovey", "slot": "lovey", "x": 1140, "y": 975, "s": 0.7}
+    {"who": "siblings", "slot": "siblings", "x": 250, "y": 945, "gap": 110, "w": 300, "s": 0.85},
+    {"who": "person", "slot": "grownup1", "x": 520, "y": 960, "s": 0.95},
+    {"who": "person", "slot": "kid", "x": 700, "y": 975, "s": 1.05},
+    {"who": "person", "slot": "grownup2", "x": 880, "y": 960, "s": 0.95},
+    {"who": "lovey", "slot": "lovey", "x": 1040, "y": 975, "s": 0.7}
    ],
    "find": [
     [
      "bee"
     ],
     [
-     "ladybug"
+     "ladybug",
+     1250,
+     600
     ]
    ],
    "next": "n1",
@@ -235,12 +239,12 @@
     {
      "type": "blanket",
      "x": 860,
-     "y": 930,
-     "w": 460,
-     "h": 170,
+     "y": 960,
+     "w": 440,
+     "h": 120,
      "hide": [
-      {"who": "person", "slot": "kid", "s": 0.7, "dx": -70, "dy": 10},
-      {"who": "lovey", "slot": "lovey", "s": 0.65, "dx": 100}
+      {"who": "person", "slot": "kid", "s": 0.7, "dx": -70, "dy": 5},
+      {"who": "lovey", "slot": "lovey", "s": 0.65, "dx": 100, "dy": -10}
      ],
      "peek": "GOODNIGHT!",
      "say": "Goodnight, {kid}!"

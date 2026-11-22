@@ -77,7 +77,7 @@ button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
 
 .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
-.drift{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+.drift{animation:drift 14s ease-in-out infinite alternate}.leaffall{transform-box:fill-box;transform-origin:center;animation:leaffall 7s linear infinite}@keyframes leaffall{0%{transform:translate(0,-40px) rotate(0);opacity:0}10%{opacity:1}50%{transform:translate(60px,220px) rotate(170deg)}88%{opacity:1}100%{transform:translate(-20px,470px) rotate(330deg);opacity:0}}@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
 .breathe{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.02,.985)}}
 .fxfly{animation:fxfly 2.4s ease-in forwards}@keyframes fxfly{to{transform:translate(var(--dx),var(--dy))}}
 .flap{transform-box:fill-box;transform-origin:50% 100%;animation:flap .14s linear infinite alternate}@keyframes flap{to{transform:scaleY(-.6)}}
@@ -124,7 +124,7 @@ button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
 #turn .card{background:var(--paper);border:5px solid var(--ink);border-radius:26px;padding:22px 26px;max-width:300px;text-align:center;font:700 22px/1.3 var(--display);color:var(--ink)}
 #turn .phone{font-size:64px;display:inline-block;animation:rot 2.4s ease-in-out infinite}@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 #turn button{margin-top:14px;font:700 16px var(--display);color:var(--ink);background:transparent;border:3px solid var(--ink);border-radius:20px;padding:6px 16px}
-@media (prefers-reduced-motion: reduce){.bob,.pulse,.wobbleEgg,.sway,.drift,.breathe,.hover,.flapW,.flutterW,.rise,.wave,.glow,.blink,.flap,.wag,#turn .phone{animation:none}}
+@media (prefers-reduced-motion: reduce){.leaffall,.bob,.pulse,.wobbleEgg,.sway,.drift,.breathe,.hover,.flapW,.flutterW,.rise,.wave,.glow,.blink,.flap,.wag,#turn .phone{animation:none}}
 .wag{transform-box:fill-box;transform-origin:100% 100%;animation:wag 1.6s ease-in-out infinite alternate}@keyframes wag{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 /* age dial: hold-to-press gates (a toddler's tap does nothing, a grown-up's hold fills the ring), the age screen, decoys and hints */
 .gate{position:relative;overflow:hidden;touch-action:none}
@@ -373,6 +373,9 @@ Object.assign(P,{
 const L=(w=3,c='#3a4a46')=>`stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 let _seed=7; const sr=()=>{ _seed=(_seed*16807)%2147483647; return (_seed-1)/2147483646; };
 /* "fall" turns a tree's leaves red and gold; it is still a tree to every tap and sound */
+const LEAFC=['#a8452e','#c8643a','#de8a3e','#e9a94a'];
+const leaves=()=>Array.from({length:12},(_,i)=>`<g class="nohit leaffall" style="animation-delay:-${(i*.61%7).toFixed(2)}s;animation-duration:${(6+i%4).toFixed(1)}s">${P.leaf(80+i*131%1480,200+(i*97)%260,i*47%360,.32,LEAFC[i%4])}</g>`).join('')
+  +Array.from({length:9},(_,i)=>P.leaf(60+i*173%1500,925+(i*41)%70,i*71%360,.28,LEAFC[(i+1)%4])).join('');
 const autumn=(season,t)=>season!=='fall'?t:t.replace(/#5f8048|#6f914e|#7a9c54|#86a85c|#a3bf72/g,c=>({'#5f8048':'#a8452e','#6f914e':'#c8643a','#7a9c54':'#de8a3e','#86a85c':'#e9a94a','#a3bf72':'#f4d27a'})[c]);
 Object.assign(P,{
   sky:(c)=>c==='night'?`<rect x="-2000" y="-2000" width="5600" height="2800" fill="url(#nightG)"/>`
@@ -1019,7 +1022,7 @@ function art(page,seed=''){
   const pd=BOOK.art&&BOOK.art[page.scene], acts=page.actors||[];
   /* on narrow screens, center the crop on where the characters are */
   const focus=pd&&acts.length?acts.reduce((t,a)=>t+toPic(a.x,a.y)[0],0)/acts.length:null;
-  let s=pd?painted(pd,focus):autumn(page.season,lookColor(SCENE[page.scene]()));
+  let s=pd?painted(pd,focus):autumn(page.season,lookColor(SCENE[page.scene]()))+(page.season==='fall'?leaves():'');
   const at=(x,y)=>{ if(!pd) return [x,y,1]; const [px,py]=toPic(x,y); return [PX(px),PY(py),PK/CK]; };
   for(const a of acts){
     const fn=P[a.who]; if(!fn) continue; const [x,y,k]=at(a.x,a.y), sc=(a.s||1)*k*(pd||NOBIG.includes(a.who)?1:BIG);
