@@ -312,6 +312,7 @@ const SOUND={
   cow:()=>voice(150,105,1.0,{lp:650,vib:4,vol:.13}),
   pig:()=>[0,.18].forEach(d=>{voice(230,150,.13,{type:'square',lp:800,vol:.07,delay:d});noise(.12,{type:'lowpass',f:500,vol:.08,delay:d});}),
   duck:()=>[0,.2].forEach(d=>voice(560,400,.15,{lp:1600,vol:.07,delay:d})),
+  turkey:()=>[0,.09,.18,.27].forEach((d,i)=>voice(i%2?520:640,i%2?380:470,.08,{type:'square',lp:1400,vol:.05,delay:d})),
   hen:()=>{[0,.1,.2].forEach(d=>voice(720,560,.07,{type:'square',lp:1800,vol:.05,delay:d}));voice(950,620,.25,{type:'square',lp:1800,vol:.05,delay:.34});},
   chick:()=>[0,.16].forEach(d=>tone(2200,3000,.08,'sine',.1,d)),
   egg:()=>[0,.18].forEach(d=>tone(2000,2600,.06,'sine',.06,d)),
@@ -371,6 +372,8 @@ Object.assign(P,{
 /* ---- storybook style: flat screenprint shapes, soft shading, warm palette ---- */
 const L=(w=3,c='#3a4a46')=>`stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 let _seed=7; const sr=()=>{ _seed=(_seed*16807)%2147483647; return (_seed-1)/2147483646; };
+/* "fall" turns a tree's leaves red and gold; it is still a tree to every tap and sound */
+const autumn=(season,t)=>season!=='fall'?t:t.replace(/#5f8048|#6f914e|#7a9c54|#86a85c|#a3bf72/g,c=>({'#5f8048':'#a8452e','#6f914e':'#c8643a','#7a9c54':'#de8a3e','#86a85c':'#e9a94a','#a3bf72':'#f4d27a'})[c]);
 Object.assign(P,{
   sky:(c)=>c==='night'?`<rect x="-2000" y="-2000" width="5600" height="2800" fill="url(#nightG)"/>`
      :`<rect x="-2000" y="-2000" width="5600" height="2000" fill="#6fa79f"/><rect x="-2000" y="0" width="5600" height="800" fill="url(#skyG)"/><rect x="-2000" y="380" width="5600" height="300" fill="url(#dotsW)"/>`,
@@ -391,14 +394,14 @@ Object.assign(P,{
     <path d="M-120 30 a42 42 0 0 1 30 -64 a58 58 0 0 1 104 -18 a48 48 0 0 1 82 30 a36 36 0 0 1 24 52 z" fill="#ddd2b8" ${L(6,OUT)}/>
     <path d="M-120 20 a42 42 0 0 1 30 -64 a58 58 0 0 1 104 -18 a48 48 0 0 1 82 30 a36 36 0 0 1 24 52 z" fill="#f6edd6"/>
     <path d="M-60 -20 a30 30 0 0 1 40 -26" fill="none" ${L(4,'#fffaf0')}/></g></g>`,
-  tree:(x,y,s=1,fruit='')=>`<g class="tap" data-react="shake" transform="translate(${x} ${y}) scale(${s})"><g class="anim">
+  tree:(x,y,s=1,fruit='',season='')=>autumn(season,`<g class="tap" data-react="shake" transform="translate(${x} ${y}) scale(${s})"><g class="anim">
     <path d="M-30 0 q10 -20 14 -60 L-16 -190 L16 -190 L16 -60 q4 40 18 60 q-20 -6 -24 -14 q-6 10 -26 14 z" fill="#8a5e3c" ${L(3)}/>
     <path d="M-6 -150 v-40 M6 -120 q20 -30 40 -40" fill="none" ${L(4,'#6e4a2f')}/>
     <g ${L(6,OUT)}><circle cx="-90" cy="-230" r="80" fill="#5f8048"/><circle cx="70" cy="-240" r="88" fill="#5f8048"/><circle cx="-10" cy="-310" r="96" fill="#6f914e"/></g>
     <g fill="#6f914e"><circle cx="-90" cy="-230" r="77"/><circle cx="70" cy="-240" r="85"/><circle cx="-10" cy="-310" r="93"/></g><path d="M-160 -200 q80 50 220 30 q70 -10 100 -50 v60 h-320z" fill="url(#dots)" opacity=".6"/>
     <circle cx="-100" cy="-250" r="62" fill="#7a9c54"/><circle cx="60" cy="-262" r="66" fill="#7a9c54"/><circle cx="-20" cy="-326" r="70" fill="#86a85c"/>
     <path d="M-60 -350 a50 50 0 0 1 60 -30 M60 -300 a40 40 0 0 1 40 10" fill="none" ${L(5,'#a3bf72')}/>
-    ${fruit?[[-80,-240],[30,-300],[80,-230],[-30,-260]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="13" fill="${fruit}"/>`).join(''):''}</g></g>`,
+    ${fruit?[[-80,-240],[30,-300],[80,-230],[-30,-260]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="13" fill="${fruit}"/>`).join(''):''}</g></g>`),
   pine:(x,y,s=1)=>`<g class="tap" data-react="shake" transform="translate(${x} ${y}) scale(${s})"><g class="anim">
     <rect x="-14" y="-50" width="28" height="50" fill="#7a5233"/>
     <path d="M0 -360 L-80 -230 H-40 L-110 -120 H-60 L-130 -40 H130 L60 -120 H110 L40 -230 H80 Z" fill="#3f6b55" ${L(6,OUT)}/>
@@ -496,6 +499,30 @@ Object.assign(P,{
     for(let i=0;i<60;i++){ const sx=-200+sr()*2000, sy=740+sr()*300; t+=`<path d="M${sx} ${sy} l${20+sr()*20} ${-4+sr()*8}" ${L(3,'#c99a3e')}/>`; }
     return t; },
   gardenRows:ys=>`<g class="nohit">${ys.map(y=>`<path d="M-2000 ${y} H3600" ${L(30,'#8a5e3c')}/><path d="M-2000 ${y} H3600" ${L(3,'#6e4a2f')}/>`).join('')}</g>`,
+  /* Thanksgiving: the turkey is a farm friend, never food */
+  turkey:(x,y)=>`<g class="tap" data-react="boing" data-say="Gobble gobble!" transform="translate(${x} ${y})"><g class="anim">
+    ${['#b5552e','#e09a45','#c0503a','#ecb85a','#c0503a','#e09a45','#b5552e'].map((c,i)=>`<ellipse cx="-10" cy="-158" rx="26" ry="64" fill="${c}" ${L(5,OUT)} transform="rotate(${-72+i*24} -10 -84)"/>`).join('')}
+    <path d="M-14 0 v-26 M14 0 v-26 M-24 0 h18 M6 0 h18" ${L(5,'#d9802f')}/>
+    <ellipse cx="-4" cy="-66" rx="58" ry="52" fill="#8a5e3c" ${L(6,OUT)}/><ellipse cx="10" cy="-56" rx="30" ry="30" fill="#a8774b"/>
+    <path d="M-50 -74 q20 -24 46 -6 q-14 30 -46 6 z" fill="#6e4a2f" ${L(4.5,OUT)}/>
+    <path d="M26 -96 q4 -30 10 -46" fill="none" ${L(26,OUT)}/><path d="M26 -96 q4 -30 10 -46" fill="none" ${L(16,'#c9a27e')}/>
+    <circle cx="40" cy="-150" r="24" fill="#c9a27e" ${L(6,OUT)}/><circle cx="48" cy="-156" r="5" fill="${OUT}"/>
+    <path d="M60 -152 l20 6 l-20 6 z" fill="#f2a03d" ${L(3.5,OUT)}/><path d="M58 -140 q10 6 4 26 q-12 -6 -4 -26 z" fill="#d9534a" ${L(3.5,OUT)}/></g></g>`,
+  pumpkin:(x,y,s=1)=>`<g class="tap" data-react="boing" data-say="Pumpkin!" transform="translate(${x} ${y}) scale(${s})"><g class="anim">
+    <path d="M0 -92 q-4 -26 12 -38" fill="none" ${L(14,OUT)}/><path d="M0 -92 q-4 -26 12 -38" fill="none" ${L(8,'#6e4a2f')}/>
+    <ellipse cx="-34" cy="-46" rx="40" ry="46" fill="#d0703a" ${L(6,OUT)}/><ellipse cx="34" cy="-46" rx="40" ry="46" fill="#d0703a" ${L(6,OUT)}/>
+    <ellipse cx="0" cy="-48" rx="38" ry="48" fill="#e9874a" ${L(6,OUT)}/><path d="M-8 -84 q-10 36 0 72" fill="none" ${L(3,'#f2a56a')}/>
+    <path d="M10 -104 q30 -18 40 4 q-22 10 -40 -4 z" fill="#7a9c54" ${L(4,OUT)}/></g></g>`,
+  pie:(x,y,s=1)=>`<g class="tap" data-react="boing" data-say="Pumpkin pie! Yum!" transform="translate(${x} ${y}) scale(${s})"><g class="anim">
+    <path d="M-96 -40 L-80 0 H80 L96 -40 Z" fill="#c9a27e" ${L(6,OUT)}/>
+    <ellipse cx="0" cy="-40" rx="96" ry="24" fill="#e0b070" ${L(6,OUT)}/><ellipse cx="0" cy="-42" rx="76" ry="16" fill="#d8843f"/>
+    ${[-78,-52,-26,0,26,52,78].map(d=>`<circle cx="${d}" cy="${-40+Math.abs(d)*.12-10}" r="9" fill="#e0b070"/>`).join('')}
+    <path d="M-20 -50 q0 -24 20 -28 q20 4 20 28 z" fill="#fbf6ea" ${L(4.5,OUT)}/></g></g>`,
+  table:(x,y)=>`<g class="nohit" transform="translate(${x} ${y})">
+    <path d="M-280 -140 V0 M280 -140 V0 M-230 -140 V-10 M230 -140 V-10" ${L(16,OUT)}/><path d="M-280 -140 V0 M280 -140 V0" ${L(9,'#8a5e3c')}/>
+    <path d="M-330 -150 H330 L320 -70 Q0 -50 -320 -70 Z" fill="#f4ead2" ${L(6,OUT)}/>
+    ${[-260,-180,-100,-20,60,140,220].map(d=>`<path d="M${d} -146 V${-70+Math.abs(d)*.05}" stroke="#e58a8a" stroke-width="14" opacity=".55"/>`).join('')}
+    <path d="M-330 -150 H330" ${L(6,OUT)}/></g>`,
   barnNight:(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-160 0 V-200 H160 V0 Z" fill="#6b2f24"/><path d="M-182 -196 L-118 -300 L0 -344 L118 -300 L182 -196 Z" fill="#2a3533"/>
        <rect x="-36" y="-282" width="72" height="62" fill="#f2c35a"/><rect x="-36" y="-282" width="72" height="62" fill="#fff3c0" opacity=".4" class="blink"/><rect x="-70" y="-150" width="140" height="150" fill="#57261d"/></g>`,
   moon:(x,y)=>`<g class="nohit" transform="translate(${x} ${y})"><circle r="150" fill="#f4e3a6" opacity=".08"/><path d="M14 -79 A80 80 0 1 0 79 14 A72 72 0 1 1 14 -79 Z" fill="#f4e3a6"/></g>`,
@@ -614,7 +641,7 @@ Object.assign(P,{
 
 /* ---- tag every kit piece so taps know what was touched; add sway, breathing and ground shadows ---- */
 const INKED=[];
-const SWAY=['tree','pine','flower'], BREATHE=['cow','pig','hen','duck','chick','frog','crab','octopus','clam','person','pet','lovey'], SHADOW={person:50,pet:75,lovey:50,crab:80,octopus:80,clam:70,hive:110,cow:110,pig:85,hen:55,duck:70,chick:40,frog:60,barn:180,hay:85,rock:50,potato:55,egg:36,scarecrow:70,bunny:45,tree:120,pine:100};
+const SWAY=['tree','pine','flower'], BREATHE=['turkey','cow','pig','hen','duck','chick','frog','crab','octopus','clam','person','pet','lovey'], SHADOW={turkey:60,pumpkin:60,table:300,person:50,pet:75,lovey:50,crab:80,octopus:80,clam:70,hive:110,cow:110,pig:85,hen:55,duck:70,chick:40,frog:60,barn:180,hay:85,rock:50,potato:55,egg:36,scarecrow:70,bunny:45,tree:120,pine:100};
 /* P_RAW keeps the unwrapped pieces so a look can redraw them and get wrapped the same way (applyLook) */
 const P_RAW={...P};
 const wrapPiece=(name,orig)=>{ if(typeof orig!=='function'||['sky','ground','hills','fence','stars','barnInside','leaf','button','gardenRows'].includes(name)) return orig;
@@ -985,14 +1012,14 @@ const SCENEBG={night:'#2f4d40',barn:'#e2c48a',reef:'#2c6f7e',kelp:'#24585c',sand
 
 const SHADES=['#e2d6ba','#e5b94a','#d98a78','#a97c4c','#918d7f','#c7a63e','#d36d5a','#6a8f4a','#d3a94e','#c58b9e','#3d7f86'];
 const halftone=str=>str.replace(/<(path|ellipse|circle)([^>]*?)fill="(#[0-9a-f]{6})"([^>]*?)\/>/g,(m,tag,a,c,b)=>SHADES.includes(c)&&!/stroke=/.test(a+b)?m+`<${tag}${a}fill="url(#dots)"${b}/>`:m);
-const HEIGHT={person:250,pet:150,lovey:150,hen:150,chick:95,cow:220,pig:150,duck:130,frog:100,egg:90,beeBig:180,butterfly:150,fish:140,octopus:200,turtle:140,crab:160,seahorse:260,jelly:200,whale:230,clam:90,carrot:90,flower:130,potato:70,rock:70};
-const BIG=1.35, NOBIG=['hive','shell','coral','kelp','rockS','wreck','cabbage','carrot','scarecrow','leafBig'];
+const HEIGHT={turkey:200,pumpkin:120,pie:90,person:250,pet:150,lovey:150,hen:150,chick:95,cow:220,pig:150,duck:130,frog:100,egg:90,beeBig:180,butterfly:150,fish:140,octopus:200,turtle:140,crab:160,seahorse:260,jelly:200,whale:230,clam:90,carrot:90,flower:130,potato:70,rock:70};
+const BIG=1.35, NOBIG=['pie','pumpkin','table','hive','shell','coral','kelp','rockS','wreck','cabbage','carrot','scarecrow','leafBig'];
 function withTapFloor(piece,h,sc){ return piece.replace(/<g class="tap[^"]*"[^>]*>/,m=>m+`<circle class="hit" data-k="${sc}" data-base="0" cx="0" cy="${-h/2}" r="${hitR(sc,0)}"/>`); }
 function art(page,seed=''){
   const pd=BOOK.art&&BOOK.art[page.scene], acts=page.actors||[];
   /* on narrow screens, center the crop on where the characters are */
   const focus=pd&&acts.length?acts.reduce((t,a)=>t+toPic(a.x,a.y)[0],0)/acts.length:null;
-  let s=pd?painted(pd,focus):lookColor(SCENE[page.scene]());
+  let s=pd?painted(pd,focus):autumn(page.season,lookColor(SCENE[page.scene]()));
   const at=(x,y)=>{ if(!pd) return [x,y,1]; const [px,py]=toPic(x,y); return [PX(px),PY(py),PK/CK]; };
   for(const a of acts){
     const fn=P[a.who]; if(!fn) continue; const [x,y,k]=at(a.x,a.y), sc=(a.s||1)*k*(pd||NOBIG.includes(a.who)?1:BIG);
@@ -1012,7 +1039,7 @@ function art(page,seed=''){
 }
 
 function focusView(o){ const d=BOOK.art&&BOOK.art[o.scene]; if(d&&o.focus){ paintMap(d); const [fx_,fy,fw]=o.focus, w=fw*PK, h=w/1.6; return `${(PX(fx_)-w/2)|0} ${(PY(fy)-h/2)|0} ${w|0} ${h|0}`; } return o.view||'0 0 1600 1000'; }
-function thumb(o){ const s=art({scene:o.scene,actors:o.actors}); return s.replace(/id="paint"/g,'id="paintT"').replace(/#paint"/g,'#paintT"').replace(/class="tap actor"/g,'class="actor"'); }
+function thumb(o){ const s=art({scene:o.scene,actors:o.actors,season:o.season}); return s.replace(/id="paint"/g,'id="paintT"').replace(/#paint"/g,'#paintT"').replace(/class="tap actor"/g,'class="actor"'); }
 function show(id){
   dropLater(); const page=BOOK.pages[id]; cur=id; counted={}; found=new Set(); flapState={}; $('shelf').hidden=true; $('home').hidden=false; $('gear').hidden=true;
   marks.innerHTML=''; if(page.letter&&AGEROW().letterTiles){ $('letter').hidden=false; $('letter').textContent=page.letter[0]; } else $('letter').hidden=true;
@@ -1040,7 +1067,7 @@ function burst(x,y,text,fill='#f6c84c',ink='#d0452f',size=54){ const w=Math.max(
 const SFXWORD={barn:['CREAK!',-400],cloud:['PITTER-PAT!',60],pond:['SPLASH!',-110],tree:['RUSTLE!',-420],pine:['RUSTLE!',-380],flower:['POP!',-150],hay:['SQUEAK!',-150],
   sun:['HELLO!',150],hive:['BZZZ!',-300],coral:['BLUB!',-220],kelp:['SWISH!',-360],clam:['SNAP!',-120],cabbage:['CRUNCH!',-140],carrot:['CRUNCH!',-120]};
 /* counting: tap each animal of a kind and it gets a number */
-const PLURAL={person:'OF US',pig:'PIGS',hen:'HENS',chick:'CHICKS',duck:'DUCKS',cow:'COWS',fish:'FISH',crab:'CRABS',jelly:'JELLYFISH',beeBig:'BEES',butterfly:'BUTTERFLIES',frog:'FROGS',clam:'CLAMS',
+const PLURAL={turkey:'TURKEYS',carrot:'CARROTS',pumpkin:'PUMPKINS',pie:'PIES',person:'OF US',pig:'PIGS',hen:'HENS',chick:'CHICKS',duck:'DUCKS',cow:'COWS',fish:'FISH',crab:'CRABS',jelly:'JELLYFISH',beeBig:'BEES',butterfly:'BUTTERFLIES',frog:'FROGS',clam:'CLAMS',
   ladybug:'LADYBUGS',bee:'BEES',caterpillar:'CATERPILLARS',snail:'SNAILS',squid:'SQUID',starfish:'STARFISH',carrot:'CARROTS',flower:'FLOWERS'};
 let counted={}, found=new Set();
 function badge(x,y,n){ const g=document.createElementNS('http://www.w3.org/2000/svg','g'); g.setAttribute('class','nohit');
