@@ -23,7 +23,7 @@
   },
   "p1": {
    "scene": "yard",
-   "text": "The leaves are red and gold. It's Thanksgiving on Sunny Side Farm! {kid} and {grownup1} go out to help. [siblings: And {siblings} too!]",
+   "text": "It's Thanksgiving on Sunny Side Farm! The leaves are red and gold. {kid} and {grownup1} go help. [siblings: And {siblings} too!]",
    "actors": [
     {"who": "person", "slot": "grownup1", "x": 760, "y": 960, "s": 0.9},
     {"who": "person", "slot": "kid", "x": 920, "y": 975, "s": 1},
@@ -69,7 +69,7 @@
   },
   "p3": {
    "scene": "yard",
-   "text": "Who is hiding behind the hay? <b>Gobble, gobble!</b> Lift the hay and see!",
+   "text": "Who is playing peekaboo behind the hay? <b>Gobble, gobble!</b> Lift the hay and see!",
    "actors": [
     {"who": "hen", "x": 520, "y": 950, "s": 0.8}
    ],
@@ -88,6 +88,9 @@
    "find": [
     [
      "bee"
+    ],
+    [
+     "ladybug"
     ]
    ],
    "next": "p4",
@@ -111,7 +114,7 @@
   },
   "p5": {
    "scene": "yard",
-   "text": "Tonight is the big dinner! What should {kid} help make? Pumpkin pie, or carrots?",
+   "text": "Tonight is the big dinner! What should {kid} help with? Pumpkin pie, or carrots?",
    "actors": [
     {"who": "person", "slot": "kid", "x": 800, "y": 975, "s": 1}
    ],
@@ -145,7 +148,7 @@
   },
   "c1": {
    "scene": "yard",
-   "text": "{grownup1} and {kid} make a pumpkin pie. Stir, stir, stir! Into the oven... <b>Ding!</b> Yum!",
+   "text": "{grownup1} and {kid} make a pumpkin pie. Stir, stir, stir! <b>Yum!</b>",
    "actors": [
     {"who": "person", "slot": "grownup1", "x": 560, "y": 960, "s": 0.9},
     {"who": "pie", "x": 800, "y": 960, "s": 1.2},
@@ -171,6 +174,9 @@
    "find": [
     [
      "caterpillar"
+    ],
+    [
+     "ladybug"
     ]
    ],
    "next": "feast",
@@ -178,10 +184,10 @@
   },
   "feast": {
    "scene": "yard",
-   "text": "Everyone comes to the big table, even Turkey! [pet: And {pet}!] Tap everyone and count!",
+   "text": "Everyone comes to the big table! [pet: {pet} too!] Tap everyone and count!",
    "actors": [
-    {"who": "turkey", "x": 150, "y": 975, "s": 0.75},
     {"who": "person", "slot": "grownup1", "x": 380, "y": 960, "s": 0.9},
+    {"who": "siblings", "slot": "siblings", "x": 820, "y": 890, "gap": 110, "w": 420, "s": 0.8},
     {"who": "table", "x": 820, "y": 975},
     {"who": "pie", "x": 640, "y": 825, "s": 0.8},
     {"who": "pumpkin", "x": 830, "y": 825, "s": 0.7},
@@ -200,7 +206,7 @@
   },
   "thanks": {
    "scene": "yard",
-   "text": "Thank you for our food. Thank you for our farm. Thank you for {kid}! What are <b>you</b> thankful for?",
+   "text": "Thank you for our food, our farm, and {kid}! [siblings: And {siblings}!] What are <b>you</b> thankful for?",
    "actors": [
     {"who": "person", "slot": "grownup1", "x": 600, "y": 960, "s": 0.95},
     {"who": "person", "slot": "kid", "x": 780, "y": 975, "s": 1.05},
@@ -211,6 +217,9 @@
    "find": [
     [
      "bee"
+    ],
+    [
+     "ladybug"
     ]
    ],
    "next": "n1",
@@ -218,7 +227,7 @@
   },
   "n1": {
    "scene": "night",
-   "text": "The moon comes up. Full tummies, sleepy eyes. Who is snuggled under the blanket? Lift it and say goodnight!",
+   "text": "The moon comes up. Sleepy eyes. Who is snuggled under the blanket? Lift it and say goodnight!",
    "actors": [
     {"who": "person", "slot": "grownup1", "x": 330, "y": 930, "s": 0.85}
    ],
@@ -241,13 +250,14 @@
   },
   "end": {
    "scene": "night",
-   "text": "<b>The End.</b> Goodnight, Turkey. [pet: Goodnight, {pet}.] Thank you for today. Goodnight, {kid}.",
+   "text": "<b>The End.</b> Goodnight, Turkey. [pet: Goodnight, {pet}.] [siblings: Goodnight, {siblings}.] Goodnight, {kid}.",
    "actors": [
     {"who": "turkey", "x": 1200, "y": 935, "s": 0.7},
     {"who": "person", "slot": "grownup1", "x": 480, "y": 930, "s": 0.85},
     {"who": "person", "slot": "kid", "x": 640, "y": 940, "s": 0.95},
     {"who": "person", "slot": "grownup2", "x": 800, "y": 930, "s": 0.85},
-    {"who": "pet", "slot": "pet", "x": 980, "y": 940, "s": 0.75}
+    {"who": "pet", "slot": "pet", "x": 980, "y": 940, "s": 0.75},
+    {"who": "siblings", "slot": "siblings", "x": 250, "y": 930, "gap": 100, "w": 260, "s": 0.75}
    ],
    "end": true
   }

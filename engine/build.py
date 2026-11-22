@@ -1,13 +1,15 @@
 """Build the bookshelf.
   python3 -I build.py out.html book1.json book2.json ...          (one page, for the Claude artifact)
   python3 -I build.py --site site/ book1.json book2.json ...      (installable offline web app for any host)
+  python3 -I build.py --book out.html book.json                   (one book in one file to send; opens straight into it)
 The checks in check.py run first; if any fails, nothing is written.
 """
 import json, sys, os, hashlib, importlib.util
 here = os.path.dirname(os.path.abspath(__file__))
 args = sys.argv[1:]
-site = args[0] == '--site'
-if site: args = args[1:]
+site, single = args[0] == '--site', args[0] == '--book'
+if site or single: args = args[1:]
+if single and len(args) != 2: sys.exit('--book takes one output file and one book')
 out, files = args[0], args[1:]
 t = open(os.path.join(here, 'book-template.html'), encoding='utf-8').read()
 kit = open(os.path.join(here, 'kit.js'), encoding='utf-8').read() + '\n' + open(os.path.join(here, 'cast.js'), encoding='utf-8').read() + '\n' + open(os.path.join(here, 'looks.js'), encoding='utf-8').read()
@@ -36,7 +38,10 @@ if report.problems:
     print(f'build stopped: {len(report.problems)} problem(s), nothing written', file=sys.stderr)
     sys.exit(1)
 
-if not site:
+if single:
+    open(out, 'w', encoding='utf-8').write('<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">'
+        + page.replace('<title>Sunny Side Farm Books</title>', f"<title>{books[0]['title']}</title>", 1) + '</html>')
+elif not site:
     open(out, 'w', encoding='utf-8').write(page)
 else:
     os.makedirs(out, exist_ok=True)

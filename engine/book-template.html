@@ -1214,5 +1214,9 @@ function replay(seed){ const [bookId,pageId,visit,age]=seed.split('/'), b=LIB.fi
   if(!b||!b.pages[pageId]||!(+age>=2&&+age<=5)) return false;
   BOOK=b; AGESET=+age; AUTO=false; visits[bookId+'/'+pageId]=(+visit||1)-1; show(pageId); return true; }
 const seedArg=new URLSearchParams(location.search).get('seed');
-if(!(seedArg&&replay(seedArg))){ if(LIB.length>1) shelf(); else show(BOOK.start); if(!store.get('ssb.welcomed')) hello(); }
+/* a shared link names one book: #thank-you-farm (the id without its date) opens it from the shelf */
+const linked=()=>{ const h=decodeURIComponent(location.hash.slice(1)).toLowerCase(); return h?LIB_RAW.findIndex(b=>b.id===h||b.id.endsWith('-'+h)):-1; };
+function openLinked(){ const i=linked(); if(i<0) return false; shelf(); if(FAMILY.more.length&&usesKid(LIB_RAW[i])) whoPlays(i); else openBook(i); return true; }
+addEventListener('hashchange',openLinked);
+if(!(seedArg&&replay(seedArg))){ if(!openLinked()){ if(LIB.length>1) shelf(); else show(BOOK.start); } if(!store.get('ssb.welcomed')) hello(); }
 </script>

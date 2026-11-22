@@ -20,8 +20,15 @@ One setting per tablet, for the grown-up: age 2, 3, 4 or 5, plus auto. Hold the 
 ```
 python3 -I engine/build.py --site site books/*.json      # the offline app (service worker + manifest)
 python3 -I engine/build.py shelf.html books/*.json       # one self-contained page
+python3 -I engine/build.py --book thank-you-farm.html books/2026-11-22-thank-you-farm.json   # one book in one file to send
 ```
 Host `site/` anywhere static (it runs on Cloudflare Pages).
+
+**Sharing.** Send the site link for the whole shelf; another family sets up their own people on their own tablet.
+A link to one book adds the book's id without its date: `https://sunny-side-books.pages.dev/#thank-you-farm` opens that
+book (through *Who's playing?* when the family has several kids). A `--book` file opens straight into its book and works
+offline, except the fonts, which fall back to the tablet's own. Drafts live in `books/drafts/`, so `books/*.json` leaves
+them off the site until a parent approves them and they move up to `books/`.
 
 ## Checks
 The build runs `engine/check.py` first and writes nothing if a check fails: the book rules, the size budgets, the gentle rules (speed, flashing, loudness, burst length), seeded layouts and the page statechart (`engine/page-states.json`); a comment lint flags comments that only restate the next line (`python -I engine/check.py --lint books/*.json` lists them; it never stops the build).
