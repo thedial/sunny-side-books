@@ -677,13 +677,13 @@ function pace(node){ const p=PACE(); if(p===1||!node.getAnimations) return; node
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const tweet=()=>[0,.12,.3].forEach(d=>tone(2600,3400,.07,'sine',.12,d));
 const REACT={
-  tree:(x,y)=>{ let s=''; for(let k=0;k<3;k++){ const bx=x+rnd(-90,90), by=y-rnd(230,300);
+  tree:(x,y,ever)=>{ let s=''; const fall=!ever&&(BOOK.pages[cur]||{}).season==='fall'; for(let k=0;k<3;k++){ const bx=x+rnd(-90,90), by=y-rnd(230,300);
       s+=`<g transform="translate(${bx} ${by})"><g class="fxfly" style="--dx:${rnd(250,500)|0}px;--dy:${-rnd(350,520)|0}px;animation-delay:${k*.15}s">
       <ellipse rx="16" ry="11" fill="#5ab4e0" ${S(4)}/><circle cx="14" cy="-8" r="8" fill="#5ab4e0" ${S(4)}/><path d="M22 -8 l8 3 l-8 3z" fill="#f2a03d"/>
       <path class="flap" d="M-6 -4 q-10 -22 -24 -16 q8 10 24 16" fill="#8fd3f4" ${S(3)}/></g></g>`; }
-    for(let k=0;k<4;k++) s+=`<g transform="translate(${x+rnd(-120,120)} ${y-rnd(180,260)})"><path class="fxfloat" style="--dx:${rnd(-80,80)|0}px;--dy:${rnd(180,260)|0}px;--r:${rnd(-200,200)|0}deg" d="M0 0 q12 -14 24 0 q-12 14 -24 0z" fill="#4fae46" ${S(3)}/></g>`;
+    for(let k=0;k<4;k++) s+=`<g transform="translate(${x+rnd(-120,120)} ${y-rnd(180,260)})"><path class="fxfloat" style="--dx:${rnd(-80,80)|0}px;--dy:${rnd(180,260)|0}px;--r:${rnd(-200,200)|0}deg" d="M0 0 q12 -14 24 0 q-12 14 -24 0z" fill="${fall?LEAFC[k]:'#4fae46'}" ${S(3)}/></g>`;
     addFx(s,2800); },
-  pine:(x,y)=>REACT.tree(x,y-40),
+  pine:(x,y)=>REACT.tree(x,y-40,true),
   cloud:(x,y)=>{ let s=''; for(let k=0;k<14;k++) s+=`<path class="fxdrop" style="animation-delay:${rnd(0,.9).toFixed(2)}s" d="M${x+rnd(-80,80)} ${y+20} q-6 14 0 20 q6 -6 0 -20z" fill="#5ab4e0"/>`;
     addFx(s,2000); },
   flower:(x,y)=>{ let s=''; const c=['#ff7eb6','#ffd23f','#9b7cff','#ff9a3d'];
