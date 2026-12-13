@@ -77,7 +77,7 @@ button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
 
 .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
-.drift{animation:drift 14s ease-in-out infinite alternate}.snowfall{animation:snowfall 8s linear infinite}@keyframes snowfall{from{transform:translate(0,0)}to{transform:translate(-60px,1100px)}}.leaffall{transform-box:fill-box;transform-origin:center;animation:leaffall 7s linear infinite}@keyframes leaffall{0%{transform:translate(0,-40px) rotate(0);opacity:0}10%{opacity:1}50%{transform:translate(60px,220px) rotate(170deg)}88%{opacity:1}100%{transform:translate(-20px,470px) rotate(330deg);opacity:0}}@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+.drift{animation:drift 14s ease-in-out infinite alternate}.twinkle{animation:twinkle 1.4s ease-in-out infinite alternate}@keyframes twinkle{from{opacity:.65}to{opacity:1}}.snowfall{animation:snowfall 8s linear infinite}@keyframes snowfall{from{transform:translate(0,0)}to{transform:translate(-60px,1100px)}}.leaffall{transform-box:fill-box;transform-origin:center;animation:leaffall 7s linear infinite}@keyframes leaffall{0%{transform:translate(0,-40px) rotate(0);opacity:0}10%{opacity:1}50%{transform:translate(60px,220px) rotate(170deg)}88%{opacity:1}100%{transform:translate(-20px,470px) rotate(330deg);opacity:0}}@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
 .breathe{transform-box:fill-box;transform-origin:50% 100%;animation:breathe 3.2s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.02,.985)}}
 .fxfly{animation:fxfly 2.4s ease-in forwards}@keyframes fxfly{to{transform:translate(var(--dx),var(--dy))}}
 .flap{transform-box:fill-box;transform-origin:50% 100%;animation:flap .14s linear infinite alternate}@keyframes flap{to{transform:scaleY(-.6)}}
@@ -124,7 +124,7 @@ button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
 #turn .card{background:var(--paper);border:5px solid var(--ink);border-radius:26px;padding:22px 26px;max-width:300px;text-align:center;font:700 22px/1.3 var(--display);color:var(--ink)}
 #turn .phone{font-size:64px;display:inline-block;animation:rot 2.4s ease-in-out infinite}@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
 #turn button{margin-top:14px;font:700 16px var(--display);color:var(--ink);background:transparent;border:3px solid var(--ink);border-radius:20px;padding:6px 16px}
-@media (prefers-reduced-motion: reduce){.leaffall,.snowfall,.bob,.pulse,.wobbleEgg,.sway,.drift,.breathe,.hover,.flapW,.flutterW,.rise,.wave,.glow,.blink,.flap,.wag,#turn .phone{animation:none}}
+@media (prefers-reduced-motion: reduce){.leaffall,.snowfall,.twinkle,.bob,.pulse,.wobbleEgg,.sway,.drift,.breathe,.hover,.flapW,.flutterW,.rise,.wave,.glow,.blink,.flap,.wag,#turn .phone{animation:none}}
 .wag{transform-box:fill-box;transform-origin:100% 100%;animation:wag 1.6s ease-in-out infinite alternate}@keyframes wag{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
 /* age dial: hold-to-press gates (a toddler's tap does nothing, a grown-up's hold fills the ring), the age screen, decoys and hints */
 .gate{position:relative;overflow:hidden;touch-action:none}
@@ -377,8 +377,10 @@ const L=(w=3,c='#3a4a46')=>`stroke="${c}" stroke-width="${w}" stroke-linejoin="r
 let _seed=7; const sr=()=>{ _seed=(_seed*16807)%2147483647; return (_seed-1)/2147483646; };
 /* "fall" turns a tree's leaves red and gold; it is still a tree to every tap and sound */
 const LEAFC=['#a8452e','#c8643a','#de8a3e','#e9a94a'];
-const snow=(night)=>`<path class="nohit" d="M-400 735 Q0 700 400 728 T1200 722 T2000 730 V1400 H-400 Z" fill="${night?'#c9d6e6':'#f4f7fb'}" opacity="${night?.45:.8}"/>`
-  +Array.from({length:34},(_,i)=>`<circle class="nohit snowfall" style="animation-delay:-${(i*.53%8).toFixed(2)}s;animation-duration:${(7+i%5).toFixed(1)}s" cx="${40+i*149%1560}" cy="${-20-(i*61)%300}" r="${5+i%4*2}" fill="#fff" opacity=".9"/>`).join('');
+const snow=()=>Array.from({length:34},(_,i)=>`<circle class="nohit snowfall" style="animation-delay:-${(i*.53%8).toFixed(2)}s;animation-duration:${(7+i%5).toFixed(1)}s" cx="${40+i*149%1560}" cy="${-20-(i*61)%300}" r="${5+i%4*2}" fill="#fff" opacity=".9"/>`).join('');
+/* winter: grass and hills go white (night: blue-grey); a look can bring its own map as LOOKS[name].winter */
+const WINTER={'#9dbba6':'#dfe9ef','#a9bf74':'#eef3f4','#8fae5a':'#f4f7f8','#7f9e4f':'#e6eef2','#6b8a45':'#d5e2ea','#2f4b47':'#5c6f86','#2a4339':'#6c7f96','#36564a':'#7c8ea6','#2f4d40':'#6f829b','#24403a':'#62758e'};
+const wintry=(season,t)=>{ if(season!=='winter') return t; const m=(LOOK&&LOOKS[LOOK].winter)||WINTER; return t.replace(/#[0-9a-fA-F]{6}/g,c=>m[c.toLowerCase()]||c); };
 const leaves=()=>Array.from({length:12},(_,i)=>`<g class="nohit leaffall" style="animation-delay:-${(i*.61%7).toFixed(2)}s;animation-duration:${(6+i%4).toFixed(1)}s">${P.leaf(80+i*131%1480,200+(i*97)%260,i*47%360,.32,LEAFC[i%4])}</g>`).join('')
   +Array.from({length:9},(_,i)=>P.leaf(60+i*173%1500,925+(i*41)%70,i*71%360,.28,LEAFC[(i+1)%4])).join('');
 const autumn=(season,t)=>season!=='fall'?t:t.replace(/#5f8048|#6f914e|#7a9c54|#86a85c|#a3bf72|#20807d|#185150/g,c=>({'#5f8048':'#a8452e','#6f914e':'#c8643a','#7a9c54':'#de8a3e','#86a85c':'#e9a94a','#a3bf72':'#f4d27a','#20807d':'#ea5d48','#185150':'#d48f27'})[c]);
@@ -536,7 +538,7 @@ Object.assign(P,{
     <rect x="-18" y="-50" width="36" height="50" fill="#8c5a3a" ${L(6,OUT)}/>
     <path d="M0 -400 L-110 -230 H-60 L-140 -110 H-80 L-160 -40 H160 L80 -110 H140 L60 -230 H110 Z" fill="#2f8f4e" ${L(6,OUT)}/>
     <path d="M-120 -96 Q0 -60 120 -110 M-90 -190 Q0 -160 90 -205 M-60 -290 Q0 -270 55 -300" fill="none" stroke="#ffd23f" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
-    ${b.map(([bx,by,c],i)=>`<circle class="blink" style="animation-delay:${(i*.17).toFixed(2)}s" cx="${bx}" cy="${by}" r="14" fill="${c}" ${L(4,OUT)}/>`).join('')}
+    ${b.map(([bx,by,c],i)=>`<circle class="twinkle" style="animation-delay:${(i*.17).toFixed(2)}s" cx="${bx}" cy="${by}" r="14" fill="${c}" ${L(4,OUT)}/>`).join('')}
     <path d="M0 -448 l12 26 28 3 -21 19 6 28 -25 -14 -25 14 6 -28 -21 -19 28 -3z" fill="#ffd23f" ${L(5,OUT)}/></g></g>`; },
   snowman:(x,y,s=1)=>`<g class="tap" data-react="boing" data-say="Hello, snowman!" transform="translate(${x} ${y}) scale(${s})"><g class="anim">
     <circle cx="0" cy="-70" r="72" fill="#fff" ${L(6,OUT)}/><circle cx="0" cy="-180" r="54" fill="#fff" ${L(6,OUT)}/><circle cx="0" cy="-264" r="40" fill="#fff" ${L(6,OUT)}/>
@@ -548,7 +550,7 @@ Object.assign(P,{
   lights:(x,y,s=1)=>{ const c=['#e2412f','#ffd23f','#5ab4e0','#6cc04a','#9b7cff'];
     return `<g class="tap" data-react="boing" data-say="Blink blink!" transform="translate(${x} ${y}) scale(${s})"><g class="anim">
     <path d="M-150 -40 Q-75 0 0 -40 Q75 0 150 -40" fill="none" ${L(4,'#2f5d3a')}/>
-    ${[-130,-95,-58,-20,20,58,95,130].map((bx,i)=>{ const by=-40+28*Math.sin(Math.PI*((bx+150)%150)/150); return `<rect x="${bx-4}" y="${by-4}" width="8" height="8" fill="#2f5d3a"/><ellipse class="blink" style="animation-delay:${(i*.15).toFixed(2)}s" cx="${bx}" cy="${by+14}" rx="9" ry="13" fill="${c[i%5]}" ${L(3,OUT)}/>`; }).join('')}</g></g>`; },
+    ${[-130,-95,-58,-20,20,58,95,130].map((bx,i)=>{ const by=-40+28*Math.sin(Math.PI*((bx+150)%150)/150); return `<rect x="${bx-4}" y="${by-4}" width="8" height="8" fill="#2f5d3a"/><ellipse class="twinkle" style="animation-delay:${(i*.15).toFixed(2)}s" cx="${bx}" cy="${by+14}" rx="9" ry="13" fill="${c[i%5]}" ${L(3,OUT)}/>`; }).join('')}</g></g>`; },
   cookie:(x,y,s=1)=>`<g class="tap" data-react="boing" data-say="Yum!" transform="translate(${x} ${y}) scale(${s})"><g class="anim">
     <path d="M0 -80 l12 24 27 4 -19 19 4 27 -24 -12 -24 12 4 -27 -19 -19 27 -4z" transform="translate(0 4) scale(1.15)" fill="#d9a35a" ${L(5,OUT)}/>
     <path d="M0 -62 l7 14 16 2 -11 11 3 16 -15 -8 -15 8 3 -16 -11 -11 16 -2z" transform="translate(0 4) scale(1.15)" fill="none" stroke="#fffdf4" stroke-width="4" stroke-linejoin="round"/>
@@ -1063,7 +1065,7 @@ function art(page,seed=''){
   const pd=BOOK.art&&BOOK.art[page.scene], acts=page.actors||[];
   /* on narrow screens, center the crop on where the characters are */
   const focus=pd&&acts.length?acts.reduce((t,a)=>t+toPic(a.x,a.y)[0],0)/acts.length:null;
-  let s=pd?painted(pd,focus):autumn(page.season,lookColor(SCENE[page.scene]()))+(page.season==='fall'?leaves():'')+(page.season==='winter'?snow(page.scene==='night'):'');
+  let s=pd?painted(pd,focus):wintry(page.season,autumn(page.season,lookColor(SCENE[page.scene]())))+(page.season==='fall'?leaves():'')+(page.season==='winter'?snow():'');
   const at=(x,y)=>{ if(!pd) return [x,y,1]; const [px,py]=toPic(x,y); return [PX(px),PY(py),PK/CK]; };
   for(const a of acts){
     const fn=P[a.who]; if(!fn) continue; const [x,y,k]=at(a.x,a.y), sc=(a.s||1)*k*(pd||NOBIG.includes(a.who)?1:BIG);
@@ -1088,7 +1090,7 @@ function show(id){
   dropLater(); const page=BOOK.pages[id]; cur=id; if(LOOK==='print'){ const st=$('stage'); st.classList.remove('press'); void st.getBoundingClientRect(); st.classList.add('press'); } counted={}; found=new Set(); flapState={}; $('shelf').hidden=true; $('home').hidden=false; $('gear').hidden=true;
   marks.innerHTML=''; if(page.letter&&AGEROW().letterTiles){ $('letter').hidden=false; $('letter').textContent=page.letter[0]; } else $('letter').hidden=true;
   const pd=BOOK.art&&BOOK.art[page.scene]; document.body.classList.toggle('painted',!!pd);
-  document.body.style.background=pd?(pd.bottom||'#7d9a4f'):((LOOK==='print'&&PRINT_BG[page.scene])||SCENEBG[page.scene]||'#8fae5a');
+  document.body.style.background=pd?(pd.bottom||'#7d9a4f'):(page.season==='winter'?wintry('winter',(LOOK==='print'&&PRINT_BG[page.scene])||SCENEBG[page.scene]||'#8fae5a'):((LOOK==='print'&&PRINT_BG[page.scene])||SCENEBG[page.scene]||'#8fae5a'));
   $('words').innerHTML=page.text||''; $('words').hidden=!page.text;
   const seed=nextSeed(id); $('seed').textContent='seed='+seed;
   layout(); world.innerHTML=art(page,seed); fx.innerHTML='';
