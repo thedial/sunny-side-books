@@ -29,7 +29,7 @@ function mechArt(page,at){ let s='';
       <g class="mechSlider" transform="translate(${x} ${y})"><rect x="0" y="${-22*k}" width="${W}" height="${44*k}" rx="${22*k}" fill="${INK.plum}" opacity=".85"/>
       <g fill="${INK.mustard}" opacity=".8">${[.15,.32,.5,.68,.85].map(f=>`<circle cx="${W*f}" cy="0" r="${4*k}"/>`).join('')}</g>
       <g class="tap mech" data-mech="slider" data-x0="${x}" data-w="${W}"><rect x="${-60*k}" y="${-70*k}" width="${W+120*k}" height="${140*k}" fill="transparent"/>
-      <g class="knob" style="transform:translateX(0px)"><circle r="${48*k}" fill="${INK.mustard}"/><circle r="${48*k}" fill="none" stroke="${INK.paper}" stroke-width="${7*k}"/>
+      <g class="knob" style="transform:translateX(0px)"><circle r="${58*k}" fill="${INK.mustard}"/><circle r="${58*k}" fill="none" stroke="${INK.paper}" stroke-width="${7*k}"/>
       <g class="kSun" transform="scale(${k})"><circle r="18" fill="${INK.coral}"/>${Array.from({length:8},(_,j)=>`<rect x="-4" y="-34" width="8" height="10" rx="4" fill="${INK.coral}" transform="rotate(${j*45})"/>`).join('')}</g>
       <g class="kMoon" transform="scale(${k})" style="opacity:0"><path d="M8 -22 a24 24 0 1 0 14 36 a20 20 0 1 1 -14 -36z" fill="${INK.paper}"/></g></g></g></g>`; }
   return s; }
