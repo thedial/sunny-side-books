@@ -82,6 +82,7 @@ button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
 .fxfly{animation:fxfly 2.4s ease-in forwards}@keyframes fxfly{to{transform:translate(var(--dx),var(--dy))}}
 .flap{transform-box:fill-box;transform-origin:50% 100%;animation:flap .14s linear infinite alternate}@keyframes flap{to{transform:scaleY(-.6)}}
 .fxdrop{animation:fxdrop .9s linear forwards}@keyframes fxdrop{from{transform:translateY(0);opacity:1}to{transform:translateY(260px);opacity:0}}
+.wiggle{transform-box:fill-box;transform-origin:50% 100%;animation:wiggle .5s ease-out}@keyframes wiggle{25%{transform:translateY(-22px) rotate(-6deg)}50%{transform:translateY(0) rotate(4deg)}75%{transform:translateY(-6px)}}
 .fxfloat{animation:fxfloat 2.6s ease-in-out forwards}@keyframes fxfloat{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 .fxring{transform-box:fill-box;transform-origin:50% 50%;animation:fxring 1.4s ease-out forwards}@keyframes fxring{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
 .fxjump{animation:fxjump 1.2s ease-in-out forwards}@keyframes fxjump{0%{transform:translate(0,0) rotate(-40deg);opacity:1}50%{transform:translate(70px,-150px) rotate(0)}100%{transform:translate(140px,0) rotate(40deg);opacity:0}}
@@ -1057,7 +1058,7 @@ function chromeIcons(){ for(const id of ['home','mute','gear','next','back']){ c
   el.innerHTML=LOOK==='print'&&PRINT_ICON[e]?PRINT_ICON[e]:e; } }
 const lookColor=s=>s.replace(/#[0-9a-fA-F]{6}/g,m=>LOOKCOL[m.toLowerCase()]||m);
 document.head.insertAdjacentHTML('beforeend','<style>'+PRINT_CSS+'</style>'); $('grain').style.background=`url(${printGrain()})`;
-applyLook(store.get('ssb.look')||'');
+applyLook(store.get('ssb.look')??'print');
 const SCENEBG={night:'#2f4d40',barn:'#e2c48a',reef:'#2c6f7e',kelp:'#24585c',sand:'#d8c08c',deep:'#10293a',garden:'#8fae5a'};
 
 const SHADES=['#e2d6ba','#e5b94a','#d98a78','#a97c4c','#918d7f','#c7a63e','#d36d5a','#6a8f4a','#d3a94e','#c58b9e','#3d7f86'];
@@ -1128,6 +1129,15 @@ function huntLabel(page){ const f=finds(page), h=(page.actors||[]).filter(a=>a.h
   const fl=page.flaps||[]; if(fl.length) $('hunt').hidden=false;
   $('hunt').innerHTML=(fl.length?'Lift '+fl.map((x,i)=>`<span data-fl="${i}">${FLAP[x.type].icon}</span>`).join(' ')+' ':'')+(f.length||h.length?'Find ':'')+h.map(a=>`<span data-h="1">${a.icon||'👀'}</span>`).join(' ')+' '+f.map((it,i)=>`<span data-i="${i}">${FINDS[it[0]].icon}</span>`).join(' ');  printIcons($('hunt')); }
 function animate(node,cls,ms=1200){ if(!node) return; node.classList.remove(cls); void node.getBBox(); node.classList.add(cls); pace(node); setTimeout(()=>node.classList.remove(cls),ms*PACE()); }
+/* a fence post is a xylophone bar: low notes on the left, high on the right; a little note floats up so she sees it is music */
+const PENTA=[523,587,659,784,880,1047,1175,1319,1568,1760];
+let strumPost=null;
+function playPost(g){ const n=+g.dataset.n, night=(BOOK.pages[cur]||{}).scene==='night', f=PENTA[n%PENTA.length]*(night?.5:1);
+  animate(g.querySelector('.anim'),'wiggle',500); if(night) tone(f,f,.9,'sine',.1); else tone(f,f,.5,'triangle',.13);
+  const c=['#ea5d48','#1f7f7c','#eaa83a','#3a2244'][n%4];
+  addFx(`<g transform="translate(${+g.dataset.x} ${+g.dataset.y})"><g class="fxfloat" style="--dx:${rnd(-30,30)|0}px;--dy:-140px;--r:${rnd(-20,20)|0}deg"><ellipse cx="-10" cy="0" rx="13" ry="10" transform="rotate(-20 -10 0)" fill="${c}"/><path d="M1 -2 V-46 q14 6 18 20" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/></g></g>`,1500); }
+$('stage').addEventListener('pointermove',e=>{ if(!strumPost||!e.buttons&&e.pointerType==='mouse') return; const p=document.elementFromPoint(e.clientX,e.clientY)?.closest('.post'); if(p&&p!==strumPost){ strumPost=p; playPost(p); } });
+addEventListener('pointerup',()=>{ strumPost=null; }); addEventListener('pointercancel',()=>{ strumPost=null; });
 function bubble(x,y,text,owner){
   text=text.toUpperCase(); const w=Math.max(150,text.length*27+50), flip=x+w+30>toWorld({clientX:innerWidth-8,clientY:0}).x;   // near the right edge the bubble points the other way
   popOnly(addFx(`<g transform="translate(${x} ${y})"><g class="say"><path${flip?' transform="scale(-1 1)"':''} d="M0 0 l20 -40 h${w-20} a20 20 0 0 0 20 -20 v-60 a20 20 0 0 0 -20 -20 h-${w} a20 20 0 0 0 -20 20 v60 a20 20 0 0 0 20 20 z" fill="#ffffff" ${S(6)}/>
@@ -1137,10 +1147,11 @@ function bubble(x,y,text,owner){
 $('stage').addEventListener('pointerdown',e=>{
   ctx(); restartIdleHint(); const g=e.target.closest('.tap'); if(!g){ const w=toWorld(e); sparkle(w.x,w.y); return; }
   if(g.dataset.hot!=null){ gallery(g); return; }
+  if(g.classList.contains('post')){ strumPost=g; playPost(g); return; }
   if(g.classList.contains('flapG')){ flipFlap(g); return; }
   if(g.classList.contains('decoy')){ animate(g.querySelector('.anim'),'nudge',500); return; }   // a look-alike: a gentle wobble and nothing else
   if(g.classList.contains('find')){ const kind=g.dataset.kind, F=FINDS[kind], i=[...world.querySelectorAll('.find')].indexOf(g), list=finds(BOOK.pages[cur]);
-    animate(g.querySelector('.body'),F.anim,F.ms); F.snd();
+    const bd=g.querySelector('.body'); if(!bd.classList.contains(F.anim)) animate(bd,F.anim,F.ms); F.snd();
     if(!found.has(i)){ found.add(i); const sp=$('hunt').querySelector(`[data-i="${i}"]`); if(sp) sp.classList.add('got');
       const m=g.transform.baseVal.consolidate().matrix; countTap(kind,i,m.e+60,m.f-70,list.filter(it=>it[0]===kind).length);
       if(found.size===list.length){ clearTimeout(hintT); clearTimeout(slowT); if(!hinted&&performance.now()-shownAt<=autoRow.upMs*list.length) grade(1);
@@ -1212,7 +1223,7 @@ function drawFamily(){
   if(!mem(famPick)) famPick='kid';
   $('famWho').innerHTML=tabs().map(k=>`<button data-slot="${k}" class="${k===famPick?'on':''}${mem(k).out?' out':''}"><svg viewBox="-150 -290 300 300">${castSvg(mem(k))}</svg><span>${esc(mem(k).name)}</span></button>`).join('')
     +(FAMILY.more.length<MAX_KIDS-1?`<button data-add><svg viewBox="-150 -290 300 300"><circle cy="-140" r="90" fill="#fff8e7" ${S(10)}/><path d="M0 -190 V-90 M-50 -140 H50" ${L(18,OUT)}/></svg><span>Add a kid</span></button>`:'');
-  const keep=LOOK; $('famLook').innerHTML='Look:'+['',...Object.keys(LOOKS)].map(k=>{ applyLook(k);
+  const keep=LOOK; $('famLook').innerHTML='Look:'+['print','',...Object.keys(LOOKS).filter(k=>k!=='print')].map(k=>{ applyLook(k);
     return `<button data-look="${k}" class="${k===keep?'on':''}"><svg viewBox="-150 -330 300 340">${recolor(P.person(0,0,FAMILY.kid))}</svg>${k?LOOKS[k].name:'Sunny Side'}</button>`; }).join(''); applyLook(keep);
   const m=mem(famPick); famStage();
   const inOut=famPick.startsWith('more:')?`<div class="famRow"><button data-drop>Take ${esc(m.name)} off</button></div>`

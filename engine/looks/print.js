@@ -104,9 +104,10 @@ LOOKS.print={name:'Print',field:'#e9a83b',make:()=>{
   /* ---- farm buildings and things ---- */
   P.fence=(x0,x1,y,night)=>{ const post=night?I.nPaper:I.paper;
     let t=`<rect x="${x0-10}" y="${y-80}" width="${x1-x0+20}" height="15" fill="${I.plum}"/><rect x="${x0-10}" y="${y-42}" width="${x1-x0+20}" height="15" fill="${I.plum}"/>`;
-    for(let x=x0;x<=x1;x+=100) t+=`<rect x="${x-9}" y="${y-106}" width="30" height="104" fill="${I.teal}" opacity=".5"/>
-      <path d="M${x-15} ${y} V${y-104} a15 15 0 0 1 30 0 V${y} Z" fill="${post}"/><rect x="${x-15}" y="${y-58}" width="30" height="6" fill="${I.coral}" opacity=".7"/>`;
-    return `<g class="nohit">${t}</g>`; };
+    let p='';
+    for(let x=x0,n=0;x<=x1;x+=100,n++) p+=`<g class="tap post" data-n="${n}" data-x="${x}" data-y="${y-110}"><g class="anim"><rect x="${x-34}" y="${y-130}" width="68" height="140" fill="transparent"/><rect x="${x-9}" y="${y-106}" width="30" height="104" fill="${I.teal}" opacity=".5"/>
+      <path d="M${x-15} ${y} V${y-104} a15 15 0 0 1 30 0 V${y} Z" fill="${post}"/><rect x="${x-15}" y="${y-58}" width="30" height="6" fill="${I.coral}" opacity=".7"/></g></g>`;
+    return `<g class="nohit">${t}</g>${p}`; };
   const BARNW='M-160 0 V-200 L-118 -290 L0 -340 L118 -290 L160 -200 V0z';
   P.barn=(x,y)=>`<g class="tap" data-react="boing" data-say="Barn!" transform="translate(${x} ${y})"><g class="anim">
     ${mp(BARNW,I.plum,.3,10,8)}<path d="${BARNW}" fill="url(#prStripes)"/>
