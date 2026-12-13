@@ -159,7 +159,7 @@ class Engine:
     def __init__(self):
         self.template = open(os.path.join(HERE, 'book-template.html'), encoding='utf-8').read()
         self.cast = open(os.path.join(HERE, 'cast.js'), encoding='utf-8').read()
-        self.kit = open(os.path.join(HERE, 'kit.js'), encoding='utf-8').read() + '\n' + self.cast + '\n' + '\n'.join(open(os.path.join(HERE, f), encoding='utf-8').read() for f in ['looks.js', 'looks/print-inks.js', 'looks/print-cast.js', 'looks/print.js', 'looks/print-chrome.js', 'play/more-finds.js'])
+        self.kit = open(os.path.join(HERE, 'kit.js'), encoding='utf-8').read() + '\n' + self.cast + '\n' + '\n'.join(open(os.path.join(HERE, f), encoding='utf-8').read() for f in ['looks.js', 'looks/print-inks.js', 'looks/print-cast.js', 'looks/print.js', 'looks/print-chrome.js', 'play/more-finds.js', 'play/jar.js'])
         self.family = json.load(open(os.path.join(HERE, 'family.json'), encoding='utf-8'))
         self.tables = json.load(open(os.path.join(HERE, 'tables.json'), encoding='utf-8'))
         css = re.search(r'<style>(.*?)</style>', self.template, re.S)
@@ -971,7 +971,7 @@ STOP = set('''a an the and or but if of to in on at by for with from into onto a
 these those so then than when while do does did not no yes we you she he they them her his our their one two all any each
 every some only just also here there what which who how why up down out off over under after before again still yet can
 will would should could may might must has have had get gets got set sets make makes use uses used new old'''.split())
-LINTED = ('engine/book-template.html', 'engine/kit.js', 'engine/cast.js', 'engine/looks.js', 'engine/looks/print-inks.js', 'engine/looks/print-cast.js', 'engine/looks/print.js', 'engine/looks/print-chrome.js', 'engine/play/more-finds.js', 'engine/toddler-bots.mjs', 'engine/browser.mjs', 'engine/shots.mjs',
+LINTED = ('engine/book-template.html', 'engine/kit.js', 'engine/cast.js', 'engine/looks.js', 'engine/looks/print-inks.js', 'engine/looks/print-cast.js', 'engine/looks/print.js', 'engine/looks/print-chrome.js', 'engine/play/more-finds.js', 'engine/play/jar.js', 'engine/toddler-bots.mjs', 'engine/browser.mjs', 'engine/shots.mjs',
           'engine/check.py', 'engine/build.py')
 
 

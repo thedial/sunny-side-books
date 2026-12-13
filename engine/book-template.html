@@ -68,6 +68,7 @@ html,body{height:100%;margin:0;background:var(--grass);overflow:hidden;
 #home{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:calc(66px + env(safe-area-inset-right,0px));width:48px;height:48px;border-radius:50%;border:4px solid var(--ink);background:#fff6d8;font-size:22px;padding:0;box-shadow:3px 3px 0 var(--ink);z-index:4}
 #shelf{overflow:auto;position:fixed;inset:0;z-index:2;background:#8fc3b8 radial-gradient(#ffffff55 2px,transparent 2.5px) 0 0/18px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:24px;box-sizing:border-box}
 #shelf[hidden]{display:none}
+#shelf{justify-content:flex-start!important}#shelf h1{margin-top:auto!important}#shelf .covers{margin-bottom:auto}   /* a shelf taller than the screen scrolls from its title, not from the middle */
 #shelf h1{text-align:center;font:400 clamp(40px,7vw,84px) Bangers,var(--display);letter-spacing:3px;color:#f6c84c;-webkit-text-stroke:3px var(--ink);text-shadow:5px 5px 0 var(--ink);margin:0}
 #shelf .covers{display:flex;gap:3vw;flex-wrap:wrap;justify-content:center}
 #shelf button{width:min(28vw,340px);min-width:200px;border:6px solid var(--ink);border-radius:18px;background:#fff6d8;padding:0;overflow:hidden;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column}
@@ -249,7 +250,7 @@ button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
   <rect class="nohit" x="-2000" y="-2000" width="5600" height="5600" fill="url(#grain)"/>
 </svg>
 <div id="turn"><div class="card"><span class="phone" aria-hidden="true">📱</span><br>Turn sideways to see the whole picture<br><button id="anyway">Read this way</button></div></div>
-<div id="frame"></div><div id="grain"></div><div id="shelf" hidden><h1>Sunny Side Books</h1><div class="covers"></div></div>
+<div id="frame"></div><div id="grain"></div><div id="shelf" hidden><h1>Sunny Side Books</h1><div class="covers"></div><button id="jarBtn"></button></div><div id="jar" hidden></div>
 <button id="home" class="gate" data-tip="Hold to go back to the books" aria-label="Back to the bookshelf (hold)">📚</button>
 <button id="letter" hidden aria-label="Letter sound"></button>
 <div id="hunt" hidden>Find the ladybug!</div>
@@ -1059,7 +1060,7 @@ function applyLook(name){ Object.assign(P,P_RAW); Object.assign(SCENE,SCENE0); O
 function chromeIcons(){ for(const id of ['home','mute','gear','next','back']){ const el=$(id); if(!el) continue; const e=el.dataset.e||el.textContent.trim(); el.dataset.e=e;
   el.innerHTML=LOOK==='print'&&PRINT_ICON[e]?PRINT_ICON[e]:e; } }
 const lookColor=s=>s.replace(/#[0-9a-fA-F]{6}/g,m=>LOOKCOL[m.toLowerCase()]||m);
-document.head.insertAdjacentHTML('beforeend','<style>'+PRINT_CSS+'</style>'); $('grain').style.background=`url(${printGrain()})`;
+document.head.insertAdjacentHTML('beforeend','<style>'+PRINT_CSS+JAR_CSS+'</style>'); $('jarBtn').onclick=()=>{ ctx(); sfx.pop(); jarOpen(); }; $('jar').addEventListener('click',jarTap); $('grain').style.background=`url(${printGrain()})`;
 applyLook(store.get('ssb.look')??'print');
 const SCENEBG={night:'#2f4d40',barn:'#e2c48a',reef:'#2c6f7e',kelp:'#24585c',sand:'#d8c08c',deep:'#10293a',garden:'#8fae5a'};
 
@@ -1154,7 +1155,7 @@ $('stage').addEventListener('pointerdown',e=>{
   if(g.classList.contains('decoy')){ animate(g.querySelector('.anim'),'nudge',500); return; }   // a look-alike: a gentle wobble and nothing else
   if(g.classList.contains('find')){ const kind=g.dataset.kind, F=FINDS[kind], i=[...world.querySelectorAll('.find')].indexOf(g), list=finds(BOOK.pages[cur]);
     const bd=g.querySelector('.body'); if(!bd.classList.contains(F.anim)) animate(bd,F.anim,F.ms); F.snd();
-    if(!found.has(i)){ found.add(i); const hc=g.querySelector('.hit'); if(hc){ hc.dataset.base=40; hc.setAttribute('r',40); }   /* found: its big tap circle shrinks to the bug, so what it sits on can be tapped again */
+    if(!found.has(i)){ found.add(i); jarAdd(kind); const hc=g.querySelector('.hit'); if(hc){ hc.dataset.base=40; hc.setAttribute('r',40); }   /* found: its big tap circle shrinks to the bug, so what it sits on can be tapped again */
        const sp=$('hunt').querySelector(`[data-k="${kind}"]`); if(sp){ const d=sp.querySelector('i:not(.on)'); if(d) d.classList.add('on'); if(!sp.querySelector('i:not(.on)')) sp.classList.add('got'); }
       const m=g.transform.baseVal.consolidate().matrix; countTap(kind,i,m.e+60,m.f-70,list.filter(it=>it[0]===kind).length);
       if(found.size===list.length){ clearTimeout(hintT); clearTimeout(slowT); if(!hinted&&performance.now()-shownAt<=autoRow.upMs*list.length) grade(1);
@@ -1256,7 +1257,7 @@ gate($('helloHold'),()=>{ ctx(); sfx.chime(); store.set('ssb.welcomed','1'); $('
 $('helloFam').onclick=()=>{ $('hello').hidden=true; $('famBtn').onclick(); };
 $('helloLater').onclick=()=>{ ctx(); sfx.page(); $('hello').hidden=true; };
 $('famDone').onclick=()=>{ ctx(); sfx.page(); saveFamily(); $('fam').hidden=true; shelf(); };
-function shelf(){ dropLater(); fx.innerHTML=''; marks.innerHTML=''; $('shelf').hidden=false; ['hunt','choices','letter'].forEach(i=>$(i).hidden=true); $('words').hidden=true; $('next').hidden=true; $('back').hidden=true; $('home').hidden=true; $('gear').hidden=false;
+function shelf(){ jarButton(); dropLater(); fx.innerHTML=''; marks.innerHTML=''; $('shelf').hidden=false; ['hunt','choices','letter'].forEach(i=>$(i).hidden=true); $('words').hidden=true; $('next').hidden=true; $('back').hidden=true; $('home').hidden=true; $('gear').hidden=false;
   clearTimeout(hintT); clearTimeout(slowT);
   const keep=BOOK; $('shelf').querySelector('.covers').innerHTML=LIB.map((b,i)=>{ BOOK=b; const c=b.pages[b.start];
     const svg=art({scene:c.scene,actors:c.actors}).replace(/class="tap[^"]*"/g,'class="nohit"');
