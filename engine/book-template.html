@@ -1066,7 +1066,7 @@ const SCENEBG={night:'#2f4d40',barn:'#e2c48a',reef:'#2c6f7e',kelp:'#24585c',sand
 
 const SHADES=['#e2d6ba','#e5b94a','#d98a78','#a97c4c','#918d7f','#c7a63e','#d36d5a','#6a8f4a','#d3a94e','#c58b9e','#3d7f86'];
 const halftone=str=>str.replace(/<(path|ellipse|circle)([^>]*?)fill="(#[0-9a-f]{6})"([^>]*?)\/>/g,(m,tag,a,c,b)=>SHADES.includes(c)&&!/stroke=/.test(a+b)?m+`<${tag}${a}fill="url(#dots)"${b}/>`:m);
-const HEIGHT={xmasTree:440,snowman:330,lights:80,cookie:90,wreath:160,stocking:150,candle:120,turkey:200,pumpkin:120,pie:90,person:250,pet:150,lovey:150,hen:150,chick:95,cow:220,pig:150,duck:130,frog:100,egg:90,beeBig:180,butterfly:150,fish:140,octopus:200,turtle:140,crab:160,seahorse:260,jelly:200,whale:230,clam:90,carrot:90,flower:130,potato:70,rock:70};
+const HEIGHT={cabbage:85,xmasTree:440,snowman:330,lights:80,cookie:90,wreath:160,stocking:150,candle:120,turkey:200,pumpkin:120,pie:90,person:250,pet:150,lovey:150,hen:150,chick:95,cow:220,pig:150,duck:130,frog:100,egg:90,beeBig:180,butterfly:150,fish:140,octopus:200,turtle:140,crab:160,seahorse:260,jelly:200,whale:230,clam:90,carrot:90,flower:130,potato:70,rock:70};
 const BIG=1.35, NOBIG=['xmasTree','snowman','lights','cookie','wreath','stocking','candle','pie','pumpkin','table','hive','shell','coral','kelp','rockS','wreck','cabbage','carrot','scarecrow','leafBig'];
 function withTapFloor(piece,h,sc){ return piece.replace(/<g class="tap[^"]*"[^>]*>/,m=>m+`<circle class="hit" data-k="${sc}" data-base="0" cx="0" cy="${-h/2}" r="${hitR(sc,0)}"/>`); }
 function art(page,seed=''){

@@ -1,0 +1,445 @@
+{
+ "id": "2026-12-13-pop-up-farm",
+ "series": "Sunny Side Farm",
+ "title": "Pop Up, Farm!",
+ "made": "2026-12-13",
+ "status": "draft",
+ "start": "cover",
+ "pages": {
+  "cover": {
+   "scene": "yard",
+   "text": "<b>Pop Up, Farm!</b><br>A Sunny Side Farm story to pull, turn and slide",
+   "actors": [
+    {
+     "who": "cow",
+     "x": 1180,
+     "y": 975,
+     "s": 0.8
+    },
+    {
+     "who": "hen",
+     "x": 560,
+     "y": 975
+    },
+    {
+     "who": "chick",
+     "x": 700,
+     "y": 975
+    },
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 880,
+     "y": 975,
+     "s": 1
+    }
+   ],
+   "next": "p1"
+  },
+  "p1": {
+   "scene": "yard",
+   "text": "Good morning, {kid}! Something is hiding in the tall grass. Pull the tab and see who pops up!",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 420,
+     "y": 975,
+     "s": 1
+    },
+    {
+     "who": "person",
+     "slot": "grownup1",
+     "x": 260,
+     "y": 960,
+     "s": 0.9
+    }
+   ],
+   "tabs": [
+    {
+     "who": "hen",
+     "x": 1000,
+     "y": 900,
+     "s": 0.9,
+     "dir": "up",
+     "dist": 240,
+     "tab": [
+      1150,
+      930
+     ],
+     "say": "Bawk! Hello, Hen!"
+    }
+   ],
+   "find": [
+    [
+     "ladybug"
+    ]
+   ],
+   "next": "p2"
+  },
+  "p2": {
+   "scene": "pond",
+   "text": "Duck wants to swim. Pull the tab and help Duck waddle to the pond. <b>Quack!</b>",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 1350,
+     "y": 975,
+     "s": 1
+    }
+   ],
+   "tabs": [
+    {
+     "who": "duck",
+     "x": 800,
+     "y": 900,
+     "s": 0.9,
+     "dir": "right",
+     "dist": 480,
+     "tab": [
+      320,
+      770
+     ],
+     "say": "Quack! Splash!"
+    }
+   ],
+   "find": [
+    [
+     "ladybug"
+    ]
+   ],
+   "next": "p3"
+  },
+  "p3": {
+   "scene": "barn",
+   "text": "Who is peeking through the round window in the barn? Turn the wheel and see!",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 1100,
+     "y": 975,
+     "s": 1
+    }
+   ],
+   "wheel": {
+    "x": 830,
+    "y": 430,
+    "r": 125,
+    "items": [
+     {
+      "who": "chick",
+      "say": "Peep! It's Chick!"
+     },
+     {
+      "who": "pig",
+      "say": "Oink! It's Pig!"
+     },
+     {
+      "who": "hen",
+      "say": "Bawk! It's Hen!"
+     },
+     {
+      "who": "cow",
+      "say": "Moo! It's Cow!"
+     }
+    ]
+   },
+   "find": [
+    [
+     "ladybug"
+    ]
+   ],
+   "next": "p4"
+  },
+  "p4": {
+   "scene": "yard",
+   "text": "Who should {kid} visit next? The pink pig, or the little chicks?",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 800,
+     "y": 975,
+     "s": 1
+    },
+    {
+     "who": "person",
+     "slot": "grownup1",
+     "x": 620,
+     "y": 960,
+     "s": 0.9
+    }
+   ],
+   "choice": {
+    "options": [
+     {
+      "label": "Pink pig",
+      "go": "c1",
+      "scene": "garden",
+      "view": "500 650 600 375",
+      "actors": [
+       {
+        "who": "pig",
+        "x": 800,
+        "y": 950,
+        "s": 1.2
+       }
+      ]
+     },
+     {
+      "label": "Little chicks",
+      "go": "c2",
+      "scene": "yard",
+      "view": "500 650 600 375",
+      "actors": [
+       {
+        "who": "chick",
+        "x": 740,
+        "y": 950,
+        "s": 1.3
+       },
+       {
+        "who": "chick",
+        "x": 880,
+        "y": 950,
+        "s": 1.1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "c1": {
+   "scene": "garden",
+   "text": "Pig is playing in the garden. Pull the tab and Pig pops up. <b>Oink, oink!</b>",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 380,
+     "y": 975,
+     "s": 1
+    }
+   ],
+   "tabs": [
+    {
+     "who": "pig",
+     "x": 900,
+     "y": 880,
+     "s": 0.9,
+     "dir": "up",
+     "dist": 230,
+     "tab": [
+      1080,
+      910
+     ],
+     "say": "Oink! Peekaboo, {kid}!"
+    }
+   ],
+   "find": [
+    [
+     "ladybug"
+    ]
+   ],
+   "next": "p5"
+  },
+  "c2": {
+   "scene": "yard",
+   "text": "The chicks are hiding by the fence. Pull the tab and out pops a chick. <b>Peep, peep!</b>",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 380,
+     "y": 975,
+     "s": 1
+    },
+    {
+     "who": "hen",
+     "x": 1300,
+     "y": 975,
+     "s": 0.9
+    }
+   ],
+   "tabs": [
+    {
+     "who": "chick",
+     "x": 860,
+     "y": 900,
+     "s": 2,
+     "dir": "up",
+     "dist": 230,
+     "tab": [
+      1000,
+      930
+     ],
+     "say": "Peep peep! Hello, {kid}!"
+    }
+   ],
+   "find": [
+    [
+     "ladybug"
+    ]
+   ],
+   "next": "p5"
+  },
+  "p5": {
+   "scene": "meadow",
+   "text": "Moo! Who is hiding in the meadow? Pull the tab and see!",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 380,
+     "y": 975,
+     "s": 1
+    },
+    {
+     "who": "person",
+     "slot": "grownup1",
+     "x": 220,
+     "y": 960,
+     "s": 0.9
+    }
+   ],
+   "tabs": [
+    {
+     "who": "cow",
+     "x": 720,
+     "y": 780,
+     "s": 0.75,
+     "dir": "up",
+     "dist": 260,
+     "tab": [
+      900,
+      820
+     ],
+     "say": "Moo! Hello, Cow!"
+    }
+   ],
+   "find": [
+    [
+     "ladybug"
+    ]
+   ],
+   "next": "p6"
+  },
+  "p6": {
+   "scene": "garden",
+   "text": "What is in the garden today? Turn the wheel and see!",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 1250,
+     "y": 975,
+     "s": 1
+    }
+   ],
+   "wheel": {
+    "x": 760,
+    "y": 560,
+    "r": 125,
+    "items": [
+     {
+      "who": "carrot",
+      "say": "A carrot! Crunch!"
+     },
+     {
+      "who": "pumpkin",
+      "say": "A big pumpkin!"
+     },
+     {
+      "who": "flower",
+      "say": "A flower!"
+     },
+     {
+      "who": "potato",
+      "say": "A potato!"
+     }
+    ]
+   },
+   "find": [
+    [
+     "ladybug"
+    ]
+   ],
+   "next": "n1"
+  },
+  "n1": {
+   "scene": "yard",
+   "text": "The sun is getting sleepy. Slide the little sun across to make it night. Shh, the farm is going to bed.",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 700,
+     "y": 975,
+     "s": 1
+    },
+    {
+     "who": "person",
+     "slot": "grownup1",
+     "x": 540,
+     "y": 960,
+     "s": 0.9
+    },
+    {
+     "who": "hen",
+     "x": 1150,
+     "y": 975,
+     "s": 0.8
+    }
+   ],
+   "slider": {
+    "x": 560,
+    "y": 300,
+    "w": 480,
+    "say": [
+     "Good morning!",
+     "Night night, sun!"
+    ]
+   },
+   "next": "end",
+   "find": [
+    [
+     "ladybug"
+    ]
+   ]
+  },
+  "end": {
+   "scene": "night",
+   "text": "<b>The End.</b> Goodnight, Hen. Goodnight, Duck. Goodnight, Cow. Goodnight, farm. Goodnight, {kid}.",
+   "actors": [
+    {
+     "who": "hen",
+     "x": 380,
+     "y": 960,
+     "s": 0.8
+    },
+    {
+     "who": "duck",
+     "x": 560,
+     "y": 960,
+     "s": 0.8
+    },
+    {
+     "who": "cow",
+     "x": 1150,
+     "y": 960,
+     "s": 0.7
+    },
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 820,
+     "y": 975,
+     "s": 0.95
+    }
+   ],
+   "end": true
+  }
+ }
+}

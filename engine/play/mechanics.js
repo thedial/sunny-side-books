@@ -15,7 +15,7 @@ function mechArt(page,at){ let s='';
       <path d="M-10 -34 H70 a22 22 0 0 1 22 22 V12 a22 22 0 0 1 -22 22 H-10z" fill="${INK.paper}"/><path transform="translate(6 6)" d="M-10 -34 H70 a22 22 0 0 1 22 22 V12 a22 22 0 0 1 -22 22 H-10z" fill="none" stroke="${INK.coral}" stroke-width="5"/>
       <path d="M16 0 H64 M48 -16 L66 0 L48 16" stroke="${INK.plum}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>`; });
   if(page.wheel){ const w=page.wheel, [x,y,k]=at(w.x,w.y), r=(w.r||80)*k, R=r*2.3, n=w.items.length;
-    const items=w.items.map((it,j)=>{ const fn=P[it.who]; if(!fn) return ''; const sc=(it.s||.5)*k, h=(HEIGHT[it.who]||150)*sc;
+    const items=w.items.map((it,j)=>{ const fn=P[it.who]; if(!fn) return ''; const sc=it.s?it.s*k:1.3*r/(HEIGHT[it.who]||150), h=(HEIGHT[it.who]||150)*sc;   /* no s: the item fills the window */
       return `<g transform="rotate(${j*360/n}) translate(0 ${-R+h/2})"><g transform="scale(${sc})" class="nohit">${fn(0,0,...(it.args||[]))}</g></g>`; }).join('');
     s+=`<g class="mechWheel"><clipPath id="mwc"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath>
       <circle cx="${x}" cy="${y}" r="${r}" fill="${INK.cream}"/>
