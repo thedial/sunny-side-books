@@ -245,7 +245,7 @@ button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
   <rect class="nohit" x="-2000" y="-2000" width="5600" height="5600" fill="url(#grain)"/>
 </svg>
 <div id="turn"><div class="card"><span class="phone" aria-hidden="true">📱</span><br>Turn sideways to see the whole picture<br><button id="anyway">Read this way</button></div></div>
-<div id="frame"></div><div id="shelf" hidden><h1>Sunny Side Books</h1><div class="covers"></div></div>
+<div id="frame"></div><div id="grain"></div><div id="shelf" hidden><h1>Sunny Side Books</h1><div class="covers"></div></div>
 <button id="home" class="gate" data-tip="Hold to go back to the books" aria-label="Back to the bookshelf (hold)">📚</button>
 <button id="letter" hidden aria-label="Letter sound"></button>
 <div id="hunt" hidden>Find the ladybug!</div>
@@ -376,7 +376,7 @@ let _seed=7; const sr=()=>{ _seed=(_seed*16807)%2147483647; return (_seed-1)/214
 const LEAFC=['#a8452e','#c8643a','#de8a3e','#e9a94a'];
 const leaves=()=>Array.from({length:12},(_,i)=>`<g class="nohit leaffall" style="animation-delay:-${(i*.61%7).toFixed(2)}s;animation-duration:${(6+i%4).toFixed(1)}s">${P.leaf(80+i*131%1480,200+(i*97)%260,i*47%360,.32,LEAFC[i%4])}</g>`).join('')
   +Array.from({length:9},(_,i)=>P.leaf(60+i*173%1500,925+(i*41)%70,i*71%360,.28,LEAFC[(i+1)%4])).join('');
-const autumn=(season,t)=>season!=='fall'?t:t.replace(/#5f8048|#6f914e|#7a9c54|#86a85c|#a3bf72/g,c=>({'#5f8048':'#a8452e','#6f914e':'#c8643a','#7a9c54':'#de8a3e','#86a85c':'#e9a94a','#a3bf72':'#f4d27a'})[c]);
+const autumn=(season,t)=>season!=='fall'?t:t.replace(/#5f8048|#6f914e|#7a9c54|#86a85c|#a3bf72|#20807d|#185150/g,c=>({'#5f8048':'#a8452e','#6f914e':'#c8643a','#7a9c54':'#de8a3e','#86a85c':'#e9a94a','#a3bf72':'#f4d27a','#20807d':'#ea5d48','#185150':'#d48f27'})[c]);
 Object.assign(P,{
   sky:(c)=>c==='night'?`<rect x="-2000" y="-2000" width="5600" height="2800" fill="url(#nightG)"/>`
      :`<rect x="-2000" y="-2000" width="5600" height="2000" fill="#6fa79f"/><rect x="-2000" y="0" width="5600" height="800" fill="url(#skyG)"/><rect x="-2000" y="380" width="5600" height="300" fill="url(#dotsW)"/>`,
@@ -1008,8 +1008,12 @@ let cur=BOOK.start, history=[];
 /* the family's look; every look starts again from the default pieces, so switching needs no reload */
 const P0={...P}, SCENE0={...SCENE}, FLAP0={...FLAP}; let LOOK='', LOOKCOL={};
 function applyLook(name){ Object.assign(P,P_RAW); Object.assign(SCENE,SCENE0); Object.assign(FLAP,FLAP0); LOOK=LOOKS[name]?name:''; LOOKCOL=LOOK?LOOKS[LOOK].make():{};
-  for(const n of Object.keys(P_RAW)) P[n]=LOOK&&P[n]!==P_RAW[n]?wrapPiece(n,P[n]):P0[n]; }
+  for(const n of Object.keys(P_RAW)) P[n]=LOOK&&P[n]!==P_RAW[n]?wrapPiece(n,P[n]):P0[n];
+  document.body.dataset.look=LOOK||'sunny'; chromeIcons(); }
+function chromeIcons(){ for(const id of ['home','mute','gear','next','back']){ const el=$(id); if(!el) continue; const e=el.dataset.e||el.textContent.trim(); el.dataset.e=e;
+  el.innerHTML=LOOK==='print'&&PRINT_ICON[e]?PRINT_ICON[e]:e; } }
 const lookColor=s=>s.replace(/#[0-9a-fA-F]{6}/g,m=>LOOKCOL[m.toLowerCase()]||m);
+document.head.insertAdjacentHTML('beforeend','<style>'+PRINT_CSS+'</style>'); $('grain').style.background=`url(${printGrain()})`;
 applyLook(store.get('ssb.look')||'');
 const SCENEBG={night:'#2f4d40',barn:'#e2c48a',reef:'#2c6f7e',kelp:'#24585c',sand:'#d8c08c',deep:'#10293a',garden:'#8fae5a'};
 
@@ -1038,16 +1042,16 @@ function art(page,seed=''){
   for(const f of page.front||[]){ const fn=P[f.who]; if(!fn) continue; const [x,y,k]=at(f.x,f.y);
     const pc=fn(x,y,...(f.args||[])); s+=`<g style="pointer-events:none">`+((f.s||1)*k!==1?`<g transform="translate(${x} ${y}) scale(${(f.s||1)*k}) translate(${-x} ${-y})">${pc}</g>`:pc)+`</g>`; }
   if(finds(page).length) s+=layFinds(page,at,mulberry32(hash32(seed)));
-  return halftone(recolor(s));
+  return LOOK==='print'?s:halftone(recolor(s));
 }
 
 function focusView(o){ const d=BOOK.art&&BOOK.art[o.scene]; if(d&&o.focus){ paintMap(d); const [fx_,fy,fw]=o.focus, w=fw*PK, h=w/1.6; return `${(PX(fx_)-w/2)|0} ${(PY(fy)-h/2)|0} ${w|0} ${h|0}`; } return o.view||'0 0 1600 1000'; }
 function thumb(o){ const s=art({scene:o.scene,actors:o.actors,season:o.season}); return s.replace(/id="paint"/g,'id="paintT"').replace(/#paint"/g,'#paintT"').replace(/class="tap actor"/g,'class="actor"'); }
 function show(id){
-  dropLater(); const page=BOOK.pages[id]; cur=id; counted={}; found=new Set(); flapState={}; $('shelf').hidden=true; $('home').hidden=false; $('gear').hidden=true;
+  dropLater(); const page=BOOK.pages[id]; cur=id; if(LOOK==='print'){ const st=$('stage'); st.classList.remove('press'); void st.getBoundingClientRect(); st.classList.add('press'); } counted={}; found=new Set(); flapState={}; $('shelf').hidden=true; $('home').hidden=false; $('gear').hidden=true;
   marks.innerHTML=''; if(page.letter&&AGEROW().letterTiles){ $('letter').hidden=false; $('letter').textContent=page.letter[0]; } else $('letter').hidden=true;
   const pd=BOOK.art&&BOOK.art[page.scene]; document.body.classList.toggle('painted',!!pd);
-  document.body.style.background=pd?(pd.bottom||'#7d9a4f'):(SCENEBG[page.scene]||'#8fae5a');
+  document.body.style.background=pd?(pd.bottom||'#7d9a4f'):((LOOK==='print'&&PRINT_BG[page.scene])||SCENEBG[page.scene]||'#8fae5a');
   $('words').innerHTML=page.text||''; $('words').hidden=!page.text;
   const seed=nextSeed(id); $('seed').textContent='seed='+seed;
   layout(); world.innerHTML=art(page,seed); fx.innerHTML='';
@@ -1058,7 +1062,7 @@ function show(id){
       <svg viewBox="${focusView(o)}" preserveAspectRatio="xMidYMid slice">${thumb(o)}</svg><span>${o.label}</span></button>`).join('');
     ch.hidden=false; $('next').hidden=true;
   } else { ch.hidden=true; ch.innerHTML=''; $('next').hidden=!page.next && !page.end; }
-  $('next').textContent=page.end?'↺':'▶';
+  $('next').dataset.e=page.end?'↺':'▶'; chromeIcons();
   $('back').hidden=history.length===0;
 }
 
@@ -1079,7 +1083,7 @@ function countTap(kind,key,x,y,total){ if(total<2) return; const c=counted[kind]
   tone(500+c.size*120,500+c.size*120,.15,'triangle',.07); if(c.size===total) later(()=>{ burst(x,y-130,`${total} ${PLURAL[kind]||kind.toUpperCase()}!`); sfx.fanfare(); },450); }
 function huntLabel(page){ const f=finds(page), h=(page.actors||[]).filter(a=>a.hide); $('hunt').hidden=!(f.length||h.length);
   const fl=page.flaps||[]; if(fl.length) $('hunt').hidden=false;
-  $('hunt').innerHTML=(fl.length?'Lift '+fl.map((x,i)=>`<span data-fl="${i}">${FLAP[x.type].icon}</span>`).join(' ')+' ':'')+(f.length||h.length?'Find ':'')+h.map(a=>`<span data-h="1">${a.icon||'👀'}</span>`).join(' ')+' '+f.map((it,i)=>`<span data-i="${i}">${FINDS[it[0]].icon}</span>`).join(' '); }
+  $('hunt').innerHTML=(fl.length?'Lift '+fl.map((x,i)=>`<span data-fl="${i}">${FLAP[x.type].icon}</span>`).join(' ')+' ':'')+(f.length||h.length?'Find ':'')+h.map(a=>`<span data-h="1">${a.icon||'👀'}</span>`).join(' ')+' '+f.map((it,i)=>`<span data-i="${i}">${FINDS[it[0]].icon}</span>`).join(' ');  printIcons($('hunt')); }
 function animate(node,cls,ms=1200){ if(!node) return; node.classList.remove(cls); void node.getBBox(); node.classList.add(cls); pace(node); setTimeout(()=>node.classList.remove(cls),ms*PACE()); }
 function bubble(x,y,text){
   text=text.toUpperCase(); const w=Math.max(150,text.length*27+50);
@@ -1136,7 +1140,7 @@ function gate(btn,fn){ let t=0; const stop=()=>{ clearTimeout(t); t=0; btn.class
   btn.addEventListener('pointerup',()=>{ if(t&&btn.dataset.tip) holdTip(btn); });
   btn.addEventListener('pointerdown',e=>{ e.preventDefault(); stop(); btn.style.setProperty('--hold',HOLDMS()+'ms'); btn.classList.add('holding'); t=setTimeout(()=>{ stop(); fn(); },HOLDMS()); });
   ['pointerup','pointercancel','pointerleave'].forEach(ev=>btn.addEventListener(ev,stop)); }
-gate($('mute'),()=>{ muted=!muted; $('mute').textContent=muted?'🔇':'🔊'; });
+gate($('mute'),()=>{ muted=!muted; $('mute').dataset.e=muted?'🔇':'🔊'; chromeIcons(); });
 if(/debug/.test(location.search+location.hash)) document.body.classList.add('debug');
 /* the age screen: a big number, four suns to pick from, auto on or off. Nothing else is stored. */
 function ages(){ $('ages').hidden=false; drawAges(); }
