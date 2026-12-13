@@ -1152,7 +1152,8 @@ $('stage').addEventListener('pointerdown',e=>{
   if(g.classList.contains('decoy')){ animate(g.querySelector('.anim'),'nudge',500); return; }   // a look-alike: a gentle wobble and nothing else
   if(g.classList.contains('find')){ const kind=g.dataset.kind, F=FINDS[kind], i=[...world.querySelectorAll('.find')].indexOf(g), list=finds(BOOK.pages[cur]);
     const bd=g.querySelector('.body'); if(!bd.classList.contains(F.anim)) animate(bd,F.anim,F.ms); F.snd();
-    if(!found.has(i)){ found.add(i); const sp=$('hunt').querySelector(`[data-i="${i}"]`); if(sp) sp.classList.add('got');
+    if(!found.has(i)){ found.add(i); const hc=g.querySelector('.hit'); if(hc){ hc.dataset.base=40; hc.setAttribute('r',40); }   /* found: its big tap circle shrinks to the bug, so what it sits on can be tapped again */
+       const sp=$('hunt').querySelector(`[data-i="${i}"]`); if(sp) sp.classList.add('got');
       const m=g.transform.baseVal.consolidate().matrix; countTap(kind,i,m.e+60,m.f-70,list.filter(it=>it[0]===kind).length);
       if(found.size===list.length){ clearTimeout(hintT); clearTimeout(slowT); if(!hinted&&performance.now()-shownAt<=autoRow.upMs*list.length) grade(1);
         later(()=>{ burst(800,420,'YOU FOUND THEM!','#8fd3c4','#1d1a17',60); sfx.fanfare(); },900*PACE()); } }
@@ -1175,7 +1176,7 @@ function layout(){
   T=Math.max(170,Math.min(460,T));
   world.setAttribute('transform',`translate(0 ${-T})`); fx.setAttribute('transform',`translate(0 ${-T})`); marks.setAttribute('transform',`translate(0 ${-T})`);
   if(m){ VIEW={x0:(0-m.e)/m.a, x1:(innerWidth-m.e)/m.a, y0:(0-m.f)/m.d+T, y1:(innerHeight-m.f)/m.d+T};
-    world.querySelectorAll('.hit').forEach(c=>c.setAttribute('r',hitR(+c.dataset.k||1,c.dataset.base!=null?+c.dataset.base:FIND_HIT_R))); }
+    world.querySelectorAll('.hit').forEach(c=>c.setAttribute('r',c.closest('.find')&&c.dataset.base==='40'?40:hitR(+c.dataset.k||1,c.dataset.base!=null?+c.dataset.base:FIND_HIT_R))); }
 }
 let rz; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(()=>{ const pd=BOOK.art&&BOOK.art[BOOK.pages[cur].scene]; if(pd) show(cur); else layout(); },150); });
 $('next').onclick=()=>{ ctx(); const p=BOOK.pages[cur]; sfx.page();
