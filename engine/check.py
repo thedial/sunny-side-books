@@ -159,7 +159,7 @@ class Engine:
     def __init__(self):
         self.template = open(os.path.join(HERE, 'book-template.html'), encoding='utf-8').read()
         self.cast = open(os.path.join(HERE, 'cast.js'), encoding='utf-8').read()
-        self.kit = open(os.path.join(HERE, 'kit.js'), encoding='utf-8').read() + '\n' + self.cast + '\n' + '\n'.join(open(os.path.join(HERE, f), encoding='utf-8').read() for f in ['looks.js', 'looks/print-inks.js', 'looks/print-cast.js', 'looks/print.js', 'looks/print-chrome.js', 'play/more-finds.js', 'play/jar.js', 'play/read-aloud.js'])
+        self.kit = open(os.path.join(HERE, 'kit.js'), encoding='utf-8').read() + '\n' + self.cast + '\n' + '\n'.join(open(os.path.join(HERE, f), encoding='utf-8').read() for f in ['looks.js', 'looks/print-inks.js', 'looks/print-cast.js', 'looks/print.js', 'looks/print-chrome.js', 'play/more-finds.js', 'play/jar.js', 'play/read-aloud.js', 'play/mechanics.js'])
         self.family = json.load(open(os.path.join(HERE, 'family.json'), encoding='utf-8'))
         self.tables = json.load(open(os.path.join(HERE, 'tables.json'), encoding='utf-8'))
         css = re.search(r'<style>(.*?)</style>', self.template, re.S)
@@ -252,6 +252,34 @@ def check_names(book, eng, r):
                 r.fail(f'{where}: find "{f[0]}" is not one of {", ".join(sorted(eng.finds))}')
         if p.get('sound') and p['sound'] not in eng.sfx:
             r.fail(f'{where}: sound "{p["sound"]}" is not one of {", ".join(sorted(eng.sfx))}')
+
+
+def check_mechanics(book, eng, r):
+    """Pull-tabs, the wheel and the slider (BOOK-FORMAT "Pull-tabs, wheels, sliders"): known pieces, a direction, sane sizes."""
+    for pid, p in book['pages'].items():
+        where = f'{book["id"]}/{pid}'
+        for i, t in enumerate(p.get('tabs') or []):
+            if t.get('who') not in eng.pieces:
+                r.fail(f'{where}: tab {i} pulls "{t.get("who")}", which is not a piece the kit can draw')
+            if t.get('dir', 'up') not in ('up', 'down', 'left', 'right'):
+                r.fail(f'{where}: tab {i} dir "{t.get("dir")}" is not up, down, left or right')
+            if not 60 <= t.get('dist', 200) <= 900:
+                r.fail(f'{where}: tab {i} moves {t.get("dist")}; keep it between 60 and 900')
+            if not t.get('say'):
+                r.fail(f'{where}: tab {i} has no "say" for when it comes out')
+        w = p.get('wheel')
+        if w:
+            items = w.get('items') or []
+            if not 2 <= len(items) <= 6:
+                r.fail(f'{where}: the wheel has {len(items)} windows; give it 2 to 6')
+            for it in items:
+                if it.get('who') not in eng.pieces:
+                    r.fail(f'{where}: the wheel shows "{it.get("who")}", which is not a piece the kit can draw')
+                if not (it.get('say') or w.get('say')):
+                    r.fail(f'{where}: the wheel window "{it.get("who")}" has nothing to say')
+        v = p.get('slider')
+        if v is not None and not isinstance(v, dict):
+            r.fail(f'{where}: "slider" is an object, e.g. {{"x": 560, "y": 150, "w": 480}}')
 
 
 def finds_of(p):
@@ -548,6 +576,7 @@ def check_book_rules(book, eng, r):
     check_graph(book, r)
     check_words(book, r)
     check_names(book, eng, r)
+    check_mechanics(book, eng, r)
     check_finds(book, eng, r)
     check_letters(book, r)
     check_family(book, eng, r)
@@ -971,7 +1000,7 @@ STOP = set('''a an the and or but if of to in on at by for with from into onto a
 these those so then than when while do does did not no yes we you she he they them her his our their one two all any each
 every some only just also here there what which who how why up down out off over under after before again still yet can
 will would should could may might must has have had get gets got set sets make makes use uses used new old'''.split())
-LINTED = ('engine/book-template.html', 'engine/kit.js', 'engine/cast.js', 'engine/looks.js', 'engine/looks/print-inks.js', 'engine/looks/print-cast.js', 'engine/looks/print.js', 'engine/looks/print-chrome.js', 'engine/play/more-finds.js', 'engine/play/jar.js', 'engine/play/read-aloud.js', 'engine/toddler-bots.mjs', 'engine/browser.mjs', 'engine/shots.mjs',
+LINTED = ('engine/book-template.html', 'engine/kit.js', 'engine/cast.js', 'engine/looks.js', 'engine/looks/print-inks.js', 'engine/looks/print-cast.js', 'engine/looks/print.js', 'engine/looks/print-chrome.js', 'engine/play/more-finds.js', 'engine/play/jar.js', 'engine/play/read-aloud.js', 'engine/play/mechanics.js', 'engine/toddler-bots.mjs', 'engine/browser.mjs', 'engine/shots.mjs',
           'engine/check.py', 'engine/build.py')
 
 

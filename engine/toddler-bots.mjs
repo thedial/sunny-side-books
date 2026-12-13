@@ -80,6 +80,7 @@ function botSetup() {
     const el = document.elementFromPoint(x, y);
     if (!el || !el.closest('#stage')) return null;      // the page's buttons are not part of the hunt
     el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: x, clientY: y, pointerType: 'touch', isPrimary: true }));
+    el.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientX: x, clientY: y, pointerType: 'touch', isPrimary: true }));   // moving parts act on the lift
     return el;
   };
   // the layout checks for whatever page is showing
@@ -111,6 +112,7 @@ function botSetup() {
     const t = [], add = (what, el) => { if (!el || el.hidden || el.closest('[hidden]')) return; const b = el.getBoundingClientRect(); if (b.width && b.height) t.push({ what, size: Math.min(b.width, b.height) }); };
     world.querySelectorAll('.find .hit').forEach(e => add('find', e));
     world.querySelectorAll('.flapG').forEach(e => add('flap', e));
+    world.querySelectorAll('[data-mech]').forEach(e => add(e.dataset.mech, e.dataset.mech === 'slider' ? e.querySelector('.knob') : e));
     world.querySelectorAll('[data-hide] .tap').forEach(e => add('hidden ' + (e.closest('.actor')?.dataset.who || 'actor'), e));
     world.querySelectorAll('[data-n]').forEach(h => { if (+h.dataset.n > 1) add('counting ' + (h.querySelector('.actor')?.dataset.who || 'actor'), h.querySelector('.tap')); });
     ['next', 'back', 'letter'].forEach(id => add(id, $(id)));
@@ -152,7 +154,21 @@ function botSetup() {
     const go = !$('choices').hidden ? $('choices').querySelector('.choice') : $('next').hidden ? null : $('next');
     if (!go) return false;
     W.at = BOOK.id + '/' + cur + ' then a turn'; W.seed = $('seed').textContent.replace('seed=', '');
-    const poke = el => el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch', isPrimary: true }));
+    const poke = el => { const b = el.getBoundingClientRect(), o = { bubbles: true, clientX: b.left + b.width / 2, clientY: b.top + b.height / 2, pointerType: 'touch', isPrimary: true };
+      el.dispatchEvent(new PointerEvent('pointerdown', o)); el.dispatchEvent(new PointerEvent('pointerup', o)); };
+    // a finger drag: down on the part, ten moves, up where it ended
+    const drag = (el, dx, dy) => { const b = el.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, at = (t, f) => el.dispatchEvent(new PointerEvent(t, { bubbles: true, clientX: x + dx * f, clientY: y + dy * f, pointerType: 'touch', isPrimary: true }));
+      at('pointerdown', 0); for (let k = 1; k <= 10; k++) at('pointermove', k / 10); at('pointerup', 1); };
+    for (const g of world.querySelectorAll('[data-mech="tab"]')) {
+      const i = g.dataset.i, d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[BOOK.pages[cur].tabs[i].dir || 'up'], was = !!MECH.tabs[i];
+      poke(g); if (!!MECH.tabs[i] === was) broke('tab-toggles', `tab ${i} did not change on a tap`);
+      poke(g); drag(g, d[0] * 120, d[1] * 120); if (!MECH.tabs[i]) broke('tab-toggles', `tab ${i} did not come out when pulled its way`);
+    }
+    const wh = world.querySelector('[data-mech="wheel"]');
+    if (wh) { const n = MECH.wheel; poke(wh); if (MECH.wheel !== n + 1) broke('wheel-turns', `a tap turned the wheel from window ${n} to ${MECH.wheel}`); }
+    const sl = world.querySelector('[data-mech="slider"]');
+    if (sl) { const was = MECH.night; poke(sl); if (MECH.night === was) broke('slider-toggles', 'a tap on the slider did not change day and night');
+      poke(sl); const kn = sl.querySelector('.knob'); drag(kn, sl.getBoundingClientRect().width * .8, 0); if (!MECH.night) broke('slider-toggles', 'sliding the knob across did not make it night'); }
     for (const g of world.querySelectorAll('.flapG')) {
       const i = g.dataset.f, was = !!flapState[i]; poke(g);
       if (!!flapState[i] === was) broke('flap-toggles', `flap ${i} did not change on a tap`);
@@ -166,6 +182,7 @@ function botSetup() {
     if (Object.values(flapState).some(Boolean)) broke('turn-resets', 'a flap is still open');
     if (fx.querySelector('.pop')) broke('turn-resets', 'a burst is still up');
     if (marks.childElementCount) broke('turn-resets', 'counting badges are still up');
+    if (Object.values(MECH.tabs).some(Boolean) || MECH.wheel || MECH.night) broke('turn-resets', 'a tab is still out, the wheel still turned or the slider still at night');
     const quiet3s = () => { const f0 = __fxAdded, v0 = __voices.length; __clock.advance(3000); return [__fxAdded - f0, __voices.length - v0]; };
     const turned = quiet3s();
     if (onShelf) shelf(); else show(landed);

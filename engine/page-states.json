@@ -1,47 +1,172 @@
 {
- "about": "The states a page passes through. Five parts run side by side: the page itself, the hunt (idle or hint), each flap, the auto step, and the bursts. engine/toddler-bots.mjs watches the real engine while the bots play and fails on any rule below that it sees broken; check.py makes sure every rule here has a check there and no check is left without a rule.",
+ "about": "The states a page passes through. Parts run side by side: the page itself, the hunt (idle or hint), each flap, each pull-tab, the wheel, the day/night slider, the auto step, and the bursts. engine/toddler-bots.mjs watches the real engine while the bots play and fails on any rule below that it sees broken; check.py makes sure every rule here has a check there and no check is left without a rule.",
  "parts": {
   "page": {
-   "states": {"showing": "one page is up and takes taps", "turning": "the moment between two pages: Next, Back, a choice, Home"},
+   "states": {
+    "showing": "one page is up and takes taps",
+    "turning": "the moment between two pages: Next, Back, a choice, Home"
+   },
    "start": "showing",
    "moves": [
-    ["showing", "tap Next, Back or a choice, or hold Home", "turning"],
-    ["turning", "the new page is drawn", "showing"]
+    [
+     "showing",
+     "tap Next, Back or a choice, or hold Home",
+     "turning"
+    ],
+    [
+     "turning",
+     "the new page is drawn",
+     "showing"
+    ]
    ]
   },
   "hunt": {
-   "states": {"idle": "nothing is pointed out", "hint": "the critters still hidden nudge and their icons glow"},
+   "states": {
+    "idle": "nothing is pointed out",
+    "hint": "the critters still hidden nudge and their icons glow"
+   },
    "start": "idle",
    "moves": [
-    ["idle", "the age's hintMs with no tap on the picture, a critter still hidden", "hint"],
-    ["hint", "hintShowMs", "idle"],
-    ["hint", "the age's hintMs more with no tap, a critter still hidden", "hint"]
+    [
+     "idle",
+     "the age's hintMs with no tap on the picture, a critter still hidden",
+     "hint"
+    ],
+    [
+     "hint",
+     "hintShowMs",
+     "idle"
+    ],
+    [
+     "hint",
+     "the age's hintMs more with no tap, a critter still hidden",
+     "hint"
+    ]
    ]
   },
   "flap": {
-   "states": {"shut": "the flap covers who is behind it", "open": "the flap is lifted"},
+   "states": {
+    "shut": "the flap covers who is behind it",
+    "open": "the flap is lifted"
+   },
    "start": "shut",
    "moves": [
-    ["shut", "tap the flap", "open"],
-    ["open", "tap the flap", "shut"]
+    [
+     "shut",
+     "tap the flap",
+     "open"
+    ],
+    [
+     "open",
+     "tap the flap",
+     "shut"
+    ]
    ]
   },
   "auto": {
-   "states": {"ungraded": "this page has not moved the age yet", "up": "auto stepped one age harder", "down": "auto stepped one age easier"},
+   "states": {
+    "ungraded": "this page has not moved the age yet",
+    "up": "auto stepped one age harder",
+    "down": "auto stepped one age easier"
+   },
    "start": "ungraded",
    "moves": [
-    ["ungraded", "every critter found within the age's upMs each (tables.auto) and no hint came", "up"],
-    ["ungraded", "a critter still hidden after the age's downMs each", "down"],
-    ["up", "the next page is shown", "ungraded"],
-    ["down", "the next page is shown", "ungraded"]
+    [
+     "ungraded",
+     "every critter found within the age's upMs each (tables.auto) and no hint came",
+     "up"
+    ],
+    [
+     "ungraded",
+     "a critter still hidden after the age's downMs each",
+     "down"
+    ],
+    [
+     "up",
+     "the next page is shown",
+     "ungraded"
+    ],
+    [
+     "down",
+     "the next page is shown",
+     "ungraded"
+    ]
    ]
   },
   "burst": {
-   "states": {"calm": "no burst on the screen", "burst": "a starburst word is up (FOUND YOU!, PEEKABOO!, 3 PIGS!)"},
+   "states": {
+    "calm": "no burst on the screen",
+    "burst": "a starburst word is up (FOUND YOU!, PEEKABOO!, 3 PIGS!)"
+   },
    "start": "calm",
    "moves": [
-    ["calm", "something on this page was found, lifted, counted to the end or tapped for its sound word", "burst"],
-    ["burst", "burstMs x the age's pace", "calm"]
+    [
+     "calm",
+     "something on this page was found, lifted, counted to the end or tapped for its sound word",
+     "burst"
+    ],
+    [
+     "burst",
+     "burstMs x the age's pace",
+     "calm"
+    ]
+   ]
+  },
+  "tab": {
+   "states": {
+    "in": "the piece is tucked away",
+    "out": "the piece has come out"
+   },
+   "start": "in",
+   "moves": [
+    [
+     "in",
+     "tap the tab, or drag it its way",
+     "out"
+    ],
+    [
+     "out",
+     "tap the tab, or drag it back",
+     "in"
+    ]
+   ]
+  },
+  "wheel": {
+   "states": {
+    "still": "one item shows in the window",
+    "turning": "the wheel is moving to the next window"
+   },
+   "start": "still",
+   "moves": [
+    [
+     "still",
+     "tap the wheel, or turn it and let go",
+     "turning"
+    ],
+    [
+     "turning",
+     "it settles on a window",
+     "still"
+    ]
+   ]
+  },
+  "slider": {
+   "states": {
+    "day": "the page as drawn",
+    "night": "dark sky, stars, moon"
+   },
+   "start": "day",
+   "moves": [
+    [
+     "day",
+     "tap the slider, or slide the knob past halfway",
+     "night"
+    ],
+    [
+     "night",
+     "tap the slider, or slide the knob back past halfway",
+     "day"
+    ]
    ]
   }
  },
@@ -50,9 +175,12 @@
   "hint-ends": "a hint glows for hintShowMs, then the hunt is idle again",
   "burst-ends": "a burst is gone within burstMs x the age's pace",
   "flap-toggles": "each tap on a flap moves it to the other state",
-  "turn-resets": "a turn lands on a new page that is idle, with every flap shut, no burst and no counting badges",
+  "turn-resets": "a turn lands on a new page that is idle, with every flap shut, every tab in, the wheel at its first window, the slider at day, no burst and no counting badges",
   "auto-on-time": "auto steps up, steps down or stays exactly as the age's row in tables.auto says for that page",
   "hint-never-steps-down": "a hint alone never steps the age down; only a critter still hidden after downMs each does",
-  "turn-leaves-nothing": "nothing the last page started (a burst, a fanfare, a peekaboo, a hint) shows up or sounds on the new page"
+  "turn-leaves-nothing": "nothing the last page started (a burst, a fanfare, a peekaboo, a hint) shows up or sounds on the new page",
+  "tab-toggles": "each tap on a pull-tab moves it to the other state; a pull its way brings it out",
+  "wheel-turns": "each tap on the wheel shows the next window",
+  "slider-toggles": "each tap on the slider flips day and night; sliding the knob across makes it night"
  }
 }
