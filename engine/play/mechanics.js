@@ -9,7 +9,7 @@ function mechArt(page,at){ let s='';
     const [tx,ty]=t.tab?at(t.tab[0],t.tab[1]):[x+170*k,y+10*k], pc=fn(x,y,...(t.args||[])), id='mt'+i;
     const clip=t.dir==='up'||!t.dir?`<clipPath id="${id}c"><rect x="-4000" y="${y-6000}" width="9600" height="${6000+4}"/></clipPath>`:'';   /* rising out of the ground: hidden below its own line */
     const ang=Math.atan2(dir[1],dir[0])*180/Math.PI;
-    s+=`<g class="mechTab" data-i="${i}">${clip}<g ${clip?`clip-path="url(#${id}c)"`:''}><g class="tabMove" data-dx="${dir[0]*d}" data-dy="${dir[1]*d}" style="transform:translate(${-dir[0]*d}px,${-dir[1]*d}px)">${sc!==1?`<g transform="translate(${x} ${y}) scale(${sc}) translate(${-x} ${-y})">${pc}</g>`:pc}</g></g>
+    s+=`<g class="mechTab${dir[1]?'':' side'}" data-i="${i}">${clip}<g ${clip?`clip-path="url(#${id}c)"`:''}><g class="tabMove" data-dx="${dir[0]*d}" data-dy="${dir[1]*d}" style="transform:translate(${-dir[0]*d}px,${-dir[1]*d}px)"><g transform="translate(${x} ${y})"><g class="waddle"><g transform="scale(${sc}) translate(${-x} ${-y})">${pc}</g></g></g></g></g>
       <g class="tap mech" data-mech="tab" data-i="${i}" transform="translate(${tx} ${ty}) rotate(${ang}) scale(${k})"><g class="anim tabHandle"><rect x="-40" y="-70" width="170" height="140" fill="transparent"/>
       <rect x="-60" y="-10" width="40" height="20" rx="10" fill="${INK.plum}" opacity=".6"/>
       <path d="M-10 -34 H70 a22 22 0 0 1 22 22 V12 a22 22 0 0 1 -22 22 H-10z" fill="${INK.paper}"/><path transform="translate(6 6)" d="M-10 -34 H70 a22 22 0 0 1 22 22 V12 a22 22 0 0 1 -22 22 H-10z" fill="none" stroke="${INK.coral}" stroke-width="5"/>
@@ -36,10 +36,12 @@ function mechArt(page,at){ let s='';
 
 /* ---- the three parts ---- */
 const mechPage=()=>BOOK.pages[cur]||{};
-function tabSet(i,out,p){ const g=world.querySelector(`.mechTab[data-i="${i}"] .tabMove`); if(!g) return; const dx=+g.dataset.dx, dy=+g.dataset.dy, f=p==null?(out?1:0):p;
-  g.style.transition=p==null?'transform .55s cubic-bezier(.3,1.4,.5,1)':'none'; g.style.transform=`translate(${-dx*(1-f)}px,${-dy*(1-f)}px)`;
+function tabSet(i,out,p){ const m=world.querySelector(`.mechTab[data-i="${i}"]`), g=m&&m.querySelector('.tabMove'); if(!g) return; const dx=+g.dataset.dx, dy=+g.dataset.dy, f=p==null?(out?1:0):p;
+  const side=m.classList.contains('side'), walk=side?1.3:.55;   /* sideways critters walk there (rocking steps), not glide */
+  g.style.transition=p==null?(side?`transform ${walk}s ease-in-out`:'transform .55s cubic-bezier(.3,1.4,.5,1)'):'none'; g.style.transform=`translate(${-dx*(1-f)}px,${-dy*(1-f)}px)`;
+  if(side){ m.classList.add('walking'); m.classList.toggle('back',p==null?!out:false); clearTimeout(m._wt); if(p==null) m._wt=setTimeout(()=>m.classList.remove('walking','back'),walk*1000); }
   if(p!=null) return; const was=!!MECH.tabs[i]; MECH.tabs[i]=out;
-  if(out&&!was){ const t=mechPage().tabs[i]; later(()=>{ if(!MECH.tabs[i]) return; if(SOUND[t.who]) SOUND[t.who](); if(t.say){ const [x,y]=[t.x,t.y-(HEIGHT[t.who]||150)*(t.s||1)-30]; bubble(x,y,t.say,'tab'+i); } },380); }
+  if(out&&!was){ const t=mechPage().tabs[i]; later(()=>{ if(!MECH.tabs[i]) return; if(SOUND[t.who]) SOUND[t.who](); if(t.say){ const [x,y]=[t.x,t.y-(HEIGHT[t.who]||150)*(t.s||1)-30]; bubble(x,y,t.say,'tab'+i); } },side?walk*1000-150:380); }
   else if(!out) tone(520,380,.12,'triangle',.06); }
 function wheelSet(n,deg){ const d=world.querySelector('.wheelDisc'), w=mechPage().wheel; if(!d||!w) return; const N=w.items.length;
   if(deg!=null){ d.style.transition='none'; d.style.transform=`rotate(${deg}deg)`; return; }
@@ -68,4 +70,7 @@ function mechDown(g,e){ const kind=g.dataset.mech, i=+g.dataset.i, p0=toWorld(e)
     else if(kind==='wheel'){ if(moved<20) wheelSet(MECH.wheel+1); else { const N=mechPage().wheel.items.length, cur_=new DOMMatrix(getComputedStyle(world.querySelector('.wheelDisc')).transform), deg=Math.atan2(cur_.b,cur_.a)*180/Math.PI; wheelSet(Math.round(-deg/(360/N))); } }
     else { const now=parseFloat(world.querySelector('.mechSlider .knob').style.transform.replace(/[^\d.-]/g,''))/+g.dataset.w||0; nightSet(moved<20?(MECH.night?0:1):(now>.5?1:0),true); } };
   addEventListener('pointermove',mv); addEventListener('pointerup',up); addEventListener('pointercancel',up); }
-const MECH_CSS=`.wheelDisc{transform-origin:0 0;transform-box:view-box}.wheelDisc,.tabMove,.mechSlider .knob{will-change:transform}`;
+const MECH_CSS=`.waddle{transform-origin:0 0;transform-box:view-box}.walking .waddle{animation:waddle .44s ease-in-out infinite}.walking.back .waddle{animation-direction:reverse}
+@keyframes waddle{0%,100%{transform:rotate(0)}25%{transform:translateY(-14px) rotate(-10deg)}50%{transform:rotate(0)}75%{transform:translateY(-14px) rotate(10deg)}}
+@media (prefers-reduced-motion: reduce){.walking .waddle{animation:none}}
+.wheelDisc{transform-origin:0 0;transform-box:view-box}.wheelDisc,.tabMove,.mechSlider .knob{will-change:transform}`;
