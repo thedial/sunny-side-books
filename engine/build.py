@@ -12,7 +12,7 @@ if site or single: args = args[1:]
 if single and len(args) != 2: sys.exit('--book takes one output file and one book')
 out, files = args[0], args[1:]
 t = open(os.path.join(here, 'book-template.html'), encoding='utf-8').read()
-kit = '\n'.join(open(os.path.join(here, f), encoding='utf-8').read() for f in ['kit.js', 'cast.js', 'looks.js', 'looks/print-inks.js', 'looks/print-cast.js', 'looks/print.js', 'looks/print-chrome.js'])
+kit = '\n'.join(open(os.path.join(here, f), encoding='utf-8').read() for f in ['kit.js', 'cast.js', 'looks.js', 'looks/print-inks.js', 'looks/print-cast.js', 'looks/print.js', 'looks/print-chrome.js', 'play/more-finds.js'])
 family = json.load(open(os.path.join(here, 'family.json'), encoding='utf-8'))
 tables = json.load(open(os.path.join(here, 'tables.json'), encoding='utf-8'))
 books = [json.load(open(f, encoding='utf-8')) for f in files]

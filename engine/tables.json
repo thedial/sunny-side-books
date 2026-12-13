@@ -1,9 +1,9 @@
 {
  "ages": {
-  "2": {"findScale": 1, "decoys": 0, "hintMs": 4000, "holdMs": 1200, "pace": 1, "letterTiles": false},
-  "3": {"findScale": 0.85, "decoys": 1, "hintMs": 8000, "holdMs": 1200, "pace": 0.87, "letterTiles": true},
-  "4": {"findScale": 0.7, "decoys": 2, "hintMs": 14000, "holdMs": 800, "pace": 0.73, "letterTiles": true},
-  "5": {"findScale": 0.55, "decoys": 4, "hintMs": 20000, "holdMs": 800, "pace": 0.6, "letterTiles": true}
+  "2": {"finds": 2, "findScale": 1, "decoys": 0, "hintMs": 4000, "holdMs": 1200, "pace": 1, "letterTiles": false},
+  "3": {"finds": 3, "findScale": 0.85, "decoys": 1, "hintMs": 8000, "holdMs": 1200, "pace": 0.87, "letterTiles": true},
+  "4": {"finds": 4, "findScale": 0.7, "decoys": 2, "hintMs": 14000, "holdMs": 800, "pace": 0.73, "letterTiles": true},
+  "5": {"finds": 5, "findScale": 0.55, "decoys": 4, "hintMs": 20000, "holdMs": 800, "pace": 0.6, "letterTiles": true}
  },
  "auto": {
   "about": "per critter on the page, by the age being played: up when every critter is found within upMs each and no hint came, down when one is still hidden after downMs each; a hint never steps down. Scott, 2026-11-02, from the toddler bots",

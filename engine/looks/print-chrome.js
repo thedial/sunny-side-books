@@ -49,6 +49,7 @@ body[data-look="print"] .navbtn .pi{width:52%;height:52%}
 body[data-look="print"] #hunt{background:${INK.paper};border:0;border-radius:40px;color:${INK.plum};box-shadow:5px 5px 0 ${INK.teal};padding:6px 16px;display:flex;align-items:center;gap:8px;letter-spacing:1px}
 body[data-look="print"] #hunt span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:${INK.cream};position:relative}
 body[data-look="print"] #hunt .pi{width:30px;height:30px}
+@media (max-width:820px){body[data-look="print"] #hunt{gap:4px;padding:4px 10px;font-size:13px}body[data-look="print"] #hunt span{width:34px;height:34px}body[data-look="print"] #hunt .pi{width:24px;height:24px}}
 body[data-look="print"] #hunt .got{opacity:1;filter:none;background:${INK.tealL}}
 body[data-look="print"] #hunt .got::after{content:"";position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:${INK.plum} url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3.2L15 7' fill='none' stroke='%23f3e6c8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat}
 body[data-look="print"] #home,body[data-look="print"] #mute,body[data-look="print"] #gear{border:0;background:${INK.paper};box-shadow:4px 4px 0 ${INK.teal};display:grid;place-items:center;padding:0}
