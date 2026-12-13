@@ -710,7 +710,9 @@ const _sun=P.sun; P.sun=(x,y)=>`<circle class="nohit" cx="${x}" cy="${y}" r="150
 const tapTimers=new Set();
 function later(fn,ms){ const t=setTimeout(()=>{ tapTimers.delete(t); fn(); },ms); tapTimers.add(t); return t; }
 function dropLater(){ tapTimers.forEach(clearTimeout); tapTimers.clear(); }
-function addFx(html,ms){ const g=document.createElementNS('http://www.w3.org/2000/svg','g'); g.innerHTML=recolor(html); fx.appendChild(g); pace(g); setTimeout(()=>g.remove(),ms*PACE()); }
+function addFx(html,ms){ const g=document.createElementNS('http://www.w3.org/2000/svg','g'); g.innerHTML=recolor(html); fx.appendChild(g); pace(g); setTimeout(()=>g.remove(),ms*PACE()); return g; }
+function popOnly(g,owner,b){ g.classList.add('popup'); g.box=b; if(owner!=null) g.dataset.owner=owner;   /* the box is passed in: getBBox reads 0 while the pop-in starts at scale 0 */
+  fx.querySelectorAll('.popup').forEach(o=>{ if(o===g) return; const c=o.box; if((owner!=null&&o.dataset.owner===String(owner))||(c.x<b.x+b.width&&b.x<c.x+c.width&&c.y<b.y+b.height&&b.y<c.y+c.height)) o.remove(); }); return g; }
 /* older child, calmer page: one-shot animations run faster (the endless ones, bobbing and blinking, are left alone) */
 function pace(node){ const p=PACE(); if(p===1||!node.getAnimations) return; node.getAnimations({subtree:true}).forEach(a=>{ if(a.effect.getTiming().iterations!==Infinity) a.playbackRate=1/p; }); }
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -785,7 +787,7 @@ function painted(d,focus){
 }
 function center(poly){ const xs=poly.map(p=>PX(p[0])), ys=poly.map(p=>PY(p[1])); return [(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]; }
 function bounds(poly){ const xs=poly.map(p=>PX(p[0])), ys=poly.map(p=>PY(p[1])); return {x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)}; }
-function tween(ms,fn,done){ const t0=performance.now(); const step=t=>{ const k=Math.min(1,(t-t0)/ms); fn(k); if(k<1) requestAnimationFrame(step); else if(done) done(); }; requestAnimationFrame(step); }
+function tween(ms,fn,done){ const t0=performance.now(), h={stop:false}; const step=t=>{ if(h.stop) return; const k=Math.min(1,(t-t0)/ms); fn(k); if(k<1) requestAnimationFrame(step); else if(done) done(); }; requestAnimationFrame(step); return h; }
 let uid=0;
 /* critters that pop out of things */
 const CRIT={
@@ -910,17 +912,19 @@ const FLAP={
   reeds:{axis:'y',icon:'🌿',front:(w,h)=>Array.from({length:9},(_,i)=>{ const x=w*(i+.5)/9; return `<path d="M${x} ${h} q${i%2?14:-14} -${h*.5} ${i%2?-6:6} -${h*(.75+(i%3)*.08)}" fill="none" ${L(16,OUT)}/><path d="M${x} ${h} q${i%2?14:-14} -${h*.5} ${i%2?-6:6} -${h*(.75+(i%3)*.08)}" fill="none" ${L(9,'#7f9e4f')}/>`+(i%3===1?`<rect x="${x-8}" y="${h*.12}" width="16" height="44" rx="8" fill="#8a5e3c" ${L(4,OUT)}/>`:''); }).join(''),
     back:(w,h)=>`<rect y="${h*.3}" width="${w}" height="${h*.7}" rx="20" fill="#5f8048" ${L(6,OUT)}/>`},
 };
-let flapState={};
+let flapState={}, flapTw={}, flapTimers={};
 function flapPiece(f,i,x,y,k){ const T=FLAP[f.type], w=f.w*k, h=f.h*k, x0=x-w/2, y0=y-h;
   return `<g class="tap flapG" data-f="${i}" data-axis="${T.axis}" data-hx="${x0}" data-hy="${y0}"><g class="fl"><g class="ff" transform="translate(${x0} ${y0})"><rect width="${w}" height="${h}" fill="transparent"/>${T.front(w,h)}</g><g class="fb" transform="translate(${x0} ${y0})" style="display:none">${T.back(w,h)}</g></g></g>`; }
 function flipFlap(g){ const i=+g.dataset.f, open=!flapState[i]; flapState[i]=open; const fl=g.querySelector('.fl'), ff=g.querySelector('.ff'), fb=g.querySelector('.fb');
-  const ax=g.dataset.axis, hx=+g.dataset.hx, hy=+g.dataset.hy, from=open?1:-.5, to=open?-.5:1;
-  tween(420,k=>{ const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, v=from+(to-from)*e; ff.style.display=v>0?'':'none'; fb.style.display=v>0?'none':'';
+  const ax=g.dataset.axis, hx=+g.dataset.hx, hy=+g.dataset.hy, from=g.v??1, to=open?-.5:1;
+  if(flapTw[i]) flapTw[i].stop=true; (flapTimers[i]||[]).forEach(clearTimeout); flapTimers[i]=[]; fx.querySelectorAll(`.popup[data-owner="f${i}"]`).forEach(o=>o.remove());
+  if(open){ const par=g.parentNode, last=[...par.children].filter(n=>n.classList.contains('flapG')).pop(); if(last!==g){ const after=last.nextSibling; [...world.querySelectorAll(`[data-flap="${i}"]`),g].forEach(n=>par.insertBefore(n,after)); } }
+  flapTw[i]=tween(420*Math.abs(to-from)/1.5,k=>{ const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2, v=from+(to-from)*e; g.v=v; ff.style.display=v>0?'':'none'; fb.style.display=v>0?'none':'';
     fl.setAttribute('transform', ax==='x'?`translate(${hx} 0) scale(${v.toFixed(3)} 1) translate(${-hx} 0)`:`translate(0 ${hy}) scale(1 ${v.toFixed(3)}) translate(0 ${-hy})`); });
   noise(.18,{f:1800,q:.8,vol:.07}); world.querySelectorAll(`[data-flap="${i}"]`).forEach(n=>n.style.pointerEvents=open?'':'none');
   if(open){ const f=BOOK.pages[cur].flaps[i], who=[].concat(f.hide||[])[0]?.who; const hid=world.querySelector(`[data-flap="${i}"]`);
-    const m=g.getBBox(); later(()=>{ burst(m.x+m.width/2, m.y-40, f.peek||'PEEKABOO!','#f6c84c','#d0452f',56); if(who&&SOUND[who]) SOUND[who]();
-      if(hid){ const t=hid.querySelector('.tap'); const an=t&&t.querySelector('.anim'); animate(an,'boing',900); if(f.say) later(()=>bubble(m.x+m.width*.6,m.y+m.height*.3,f.say),500); } },380);
+    const m=g.getBBox(); flapTimers[i].push(later(()=>{ burst(m.x+m.width/2, m.y-40, f.peek||'PEEKABOO!','#f6c84c','#d0452f',56,'f'+i); if(who&&SOUND[who]) SOUND[who]();
+      if(hid){ const t=hid.querySelector('.tap'); const an=t&&t.querySelector('.anim'); animate(an,'boing',900); if(f.say) flapTimers[i].push(later(()=>bubble(m.x+m.width*.6,m.y+m.height*.3,f.say,'f'+i),500)); } },380));
     const sp=$('hunt').querySelector(`[data-fl="${i}"]`); if(sp) sp.classList.add('got');
     if(Object.values(flapState).filter(Boolean).length===BOOK.pages[cur].flaps.length && BOOK.pages[cur].flaps.length>1) later(()=>sfx.fanfare(),1200); }
 }
@@ -1087,7 +1091,7 @@ function art(page,seed=''){
 function focusView(o){ const d=BOOK.art&&BOOK.art[o.scene]; if(d&&o.focus){ paintMap(d); const [fx_,fy,fw]=o.focus, w=fw*PK, h=w/1.6; return `${(PX(fx_)-w/2)|0} ${(PY(fy)-h/2)|0} ${w|0} ${h|0}`; } return o.view||'0 0 1600 1000'; }
 function thumb(o){ const s=art({scene:o.scene,actors:o.actors,season:o.season}); return s.replace(/id="paint"/g,'id="paintT"').replace(/#paint"/g,'#paintT"').replace(/class="tap actor"/g,'class="actor"'); }
 function show(id){
-  dropLater(); const page=BOOK.pages[id]; cur=id; if(LOOK==='print'){ const st=$('stage'); st.classList.remove('press'); void st.getBoundingClientRect(); st.classList.add('press'); } counted={}; found=new Set(); flapState={}; $('shelf').hidden=true; $('home').hidden=false; $('gear').hidden=true;
+  dropLater(); const page=BOOK.pages[id]; cur=id; if(LOOK==='print'){ const st=$('stage'); st.classList.remove('press'); void st.getBoundingClientRect(); st.classList.add('press'); } counted={}; found=new Set(); flapState={}; flapTimers={}; Object.values(flapTw).forEach(t=>t.stop=true); flapTw={}; $('shelf').hidden=true; $('home').hidden=false; $('gear').hidden=true;
   marks.innerHTML=''; if(page.letter&&AGEROW().letterTiles){ $('letter').hidden=false; $('letter').textContent=page.letter[0]; } else $('letter').hidden=true;
   const pd=BOOK.art&&BOOK.art[page.scene]; document.body.classList.toggle('painted',!!pd);
   document.body.style.background=pd?(pd.bottom||'#7d9a4f'):(page.season==='winter'?wintry('winter',(LOOK==='print'&&PRINT_BG[page.scene])||SCENEBG[page.scene]||'#8fae5a'):((LOOK==='print'&&PRINT_BG[page.scene])||SCENEBG[page.scene]||'#8fae5a'));
@@ -1106,10 +1110,10 @@ function show(id){
 }
 
 const BURST_MS=TABLES.burstMs;
-function burst(x,y,text,fill='#f6c84c',ink='#d0452f',size=54){ const w=Math.max(160,text.length*size*.62+60), h=size*2.1; let pts=[];
+function burst(x,y,text,fill='#f6c84c',ink='#d0452f',size=54,owner){ const w=Math.max(160,text.length*size*.62+60), h=size*2.1; let pts=[];
   for(let i=0;i<24;i++){ const a=i/24*Math.PI*2, r=i%2?0.8:1.1; pts.push(`${(Math.cos(a)*w/2*r).toFixed(0)},${(Math.sin(a)*h/2*r).toFixed(0)}`); }
-  addFx(`<g transform="translate(${x} ${y}) rotate(${rnd(-7,7)|0})"><g class="pop"><polygon points="${pts.join(' ')}" fill="${fill}" ${S(6)}/>
-    <text class="bubble" y="${size*.36}" text-anchor="middle" font-size="${size}" fill="${ink}" stroke="${OUT}" stroke-width="2.5" paint-order="stroke">${text}</text></g></g>`,BURST_MS); }
+  const g=addFx(`<g transform="translate(${x} ${y}) rotate(${rnd(-7,7)|0})"><g class="pop"><polygon points="${pts.join(' ')}" fill="${fill}" ${S(6)}/>
+    <text class="bubble" y="${size*.36}" text-anchor="middle" font-size="${size}" fill="${ink}" stroke="${OUT}" stroke-width="2.5" paint-order="stroke">${text}</text></g></g>`,BURST_MS); popOnly(g,owner,{x:x-w*.55,y:y-h*.55,width:w*1.1,height:h*1.1}); }
 const SFXWORD={barn:['CREAK!',-400],cloud:['PITTER-PAT!',60],pond:['SPLASH!',-110],tree:['RUSTLE!',-420],pine:['RUSTLE!',-380],flower:['POP!',-150],hay:['SQUEAK!',-150],
   sun:['HELLO!',150],hive:['BZZZ!',-300],coral:['BLUB!',-220],kelp:['SWISH!',-360],clam:['SNAP!',-120],cabbage:['CRUNCH!',-140],carrot:['CRUNCH!',-120]};
 /* counting: tap each animal of a kind and it gets a number */
@@ -1124,10 +1128,10 @@ function huntLabel(page){ const f=finds(page), h=(page.actors||[]).filter(a=>a.h
   const fl=page.flaps||[]; if(fl.length) $('hunt').hidden=false;
   $('hunt').innerHTML=(fl.length?'Lift '+fl.map((x,i)=>`<span data-fl="${i}">${FLAP[x.type].icon}</span>`).join(' ')+' ':'')+(f.length||h.length?'Find ':'')+h.map(a=>`<span data-h="1">${a.icon||'👀'}</span>`).join(' ')+' '+f.map((it,i)=>`<span data-i="${i}">${FINDS[it[0]].icon}</span>`).join(' ');  printIcons($('hunt')); }
 function animate(node,cls,ms=1200){ if(!node) return; node.classList.remove(cls); void node.getBBox(); node.classList.add(cls); pace(node); setTimeout(()=>node.classList.remove(cls),ms*PACE()); }
-function bubble(x,y,text){
-  text=text.toUpperCase(); const w=Math.max(150,text.length*27+50);
-  addFx(`<g transform="translate(${x} ${y})"><g class="say"><path d="M0 0 l20 -40 h${w-20} a20 20 0 0 0 20 -20 v-60 a20 20 0 0 0 -20 -20 h-${w} a20 20 0 0 0 -20 20 v60 a20 20 0 0 0 20 20 z" fill="#ffffff" ${S(6)}/>
-    <text class="bubble" x="${w/2}" y="-80" text-anchor="middle" font-size="50" fill="${OUT}">${text}</text></g></g>`,1700);
+function bubble(x,y,text,owner){
+  text=text.toUpperCase(); const w=Math.max(150,text.length*27+50), flip=x+w+30>toWorld({clientX:innerWidth-8,clientY:0}).x;   // near the right edge the bubble points the other way
+  popOnly(addFx(`<g transform="translate(${x} ${y})"><g class="say"><path${flip?' transform="scale(-1 1)"':''} d="M0 0 l20 -40 h${w-20} a20 20 0 0 0 20 -20 v-60 a20 20 0 0 0 -20 -20 h-${w} a20 20 0 0 0 -20 20 v60 a20 20 0 0 0 20 20 z" fill="#ffffff" ${S(6)}/>
+    <text class="bubble" x="${flip?-w/2:w/2}" y="-80" text-anchor="middle" font-size="50" fill="${OUT}">${text}</text></g></g>`,1700),owner,{x:flip?x-w-20:x-20,y:y-140,width:w+40,height:140});
 }
 
 $('stage').addEventListener('pointerdown',e=>{
