@@ -65,4 +65,4 @@ body[data-look="print"] #stage.press{animation:press .75s cubic-bezier(.3,1.4,.5
 @media (prefers-reduced-motion: reduce){body[data-look="print"] #stage.press{animation:none}}
 `;
 /* page color behind the drawing, seen past the picture's edges on wide or tall screens */
-const PRINT_BG={yard:INK.mustard,pond:INK.mustard,meadow:INK.mustard,garden:INK.mustard,barn:INK.paperD,night:INK.nField};
+const PRINT_BG={yard:LOOKS.print.field,pond:LOOKS.print.field,meadow:LOOKS.print.field,garden:LOOKS.print.field,barn:INK.paperD,night:INK.nField};

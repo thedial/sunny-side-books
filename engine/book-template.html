@@ -693,7 +693,7 @@ const wrapPiece=(name,orig)=>{ if(typeof orig!=='function'||['sky','ground','hil
     if(BREATHE.includes(name)) inner=`<g class="breathe" style="animation-delay:-${(Math.random()*3).toFixed(1)}s">${inner}</g>`;
     if(name==='cloud') inner=`<g class="drift" style="animation-delay:-${(Math.random()*10).toFixed(1)}s">${inner}</g>`;
     const sh=SHADOW[name]?`<ellipse class="nohit" cx="${x}" cy="${y+4}" rx="${SHADOW[name]}" ry="${(SHADOW[name]*.16).toFixed(0)}" fill="#2a1d16" opacity=".14"/>`:'';
-    const ink=INKED.includes(name)?' filter="url(#ink)"':'';
+    const ink=INKED.includes(name)&&LOOK!=='print'?' filter="url(#ink)"':'';
     /* crosshatch shading: a copy of the drawing filled with hatching, faded in toward the lower right */
     if(ink){ const h=inner.replace(/class="tap[^"]*"/g,'class="nohit"').replace(/ stroke="[^"]*"| stroke-width="[^"]*"/g,'');
       inner=inner.replace(/<\/g><\/g>(?![\s\S]*<\/g><\/g>)/, m=>`<g class="nohit" mask="url(#shade)">${h.replace(/fill="(?!none)[^"]*"/g,'fill="url(#hatch)"').replace(/^[\s\S]*?<g class="anim[^"]*">/,'').replace(/<\/g><\/g>\s*$/,'')}</g><g class="nohit" mask="url(#shade2)">${h.replace(/fill="(?!none)[^"]*"/g,'fill="url(#hatch2)"').replace(/^[\s\S]*?<g class="anim[^"]*">/,'').replace(/<\/g><\/g>\s*$/,'')}</g>`+m); }
