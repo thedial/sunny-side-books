@@ -79,7 +79,8 @@ LOOKS.print={name:'Print',field:'#e9a83b',make:()=>{
     <circle cx="-62" cy="12" r="8" fill="${I.coral}" opacity=".5"/></g>`;
   const STAR='M0 -26 C4 -6 6 -4 26 0 C6 4 4 6 0 26 C-4 6 -6 4 -26 0 C-6 -4 -4 -6 0 -26z';
   P.stars=()=>Array.from({length:44},(_,i)=>{ const x=(Math.random()*1600)|0, y=(170+Math.random()*480)|0, s=i%5?(.12+Math.random()*.16):(.45+Math.random()*.3);
-    return `<path class="blink nohit" style="animation-delay:${(Math.random()*2).toFixed(2)}s" transform="translate(${x} ${y}) scale(${s.toFixed(2)})" d="${STAR}" fill="${i%5?I.paper:I.mustard}"/>`; }).join('');
+    const star=`<path class="blink nohit" style="animation-delay:${(Math.random()*2).toFixed(2)}s" transform="translate(${x} ${y}) scale(${s.toFixed(2)})" d="${STAR}" fill="${i%5?I.paper:I.mustard}"/>`;
+    return i%5?star:`<g class="tap post" data-n="${Math.min(9,(x/160)|0)}" data-x="${x}" data-y="${y-30}"><g class="anim"><circle cx="${x}" cy="${y}" r="60" fill="transparent"/>${star}</g></g>`; }).join('');   /* the big stars are notes too, low on the left */
 
   /* ---- trees and flowers ---- */
   P.tree=(x,y,s=1,fruit='',season='')=>autumn(season,`<g class="tap" data-react="shake" transform="translate(${x} ${y}) scale(${s})"><g class="anim">
@@ -106,7 +107,8 @@ LOOKS.print={name:'Print',field:'#e9a83b',make:()=>{
     let t=`<rect x="${x0-10}" y="${y-80}" width="${x1-x0+20}" height="15" fill="${I.plum}"/><rect x="${x0-10}" y="${y-42}" width="${x1-x0+20}" height="15" fill="${I.plum}"/>`;
     let p='';
     for(let x=x0,n=0;x<=x1;x+=100,n++) p+=`<g class="tap post" data-n="${n}" data-x="${x}" data-y="${y-110}"><g class="anim"><rect x="${x-34}" y="${y-130}" width="68" height="140" fill="transparent"/><rect x="${x-9}" y="${y-106}" width="30" height="104" fill="${I.teal}" opacity=".5"/>
-      <path d="M${x-15} ${y} V${y-104} a15 15 0 0 1 30 0 V${y} Z" fill="${post}"/><rect x="${x-15}" y="${y-58}" width="30" height="6" fill="${I.coral}" opacity=".7"/></g></g>`;
+      <path d="M${x-15} ${y} V${y-104} a15 15 0 0 1 30 0 V${y} Z" fill="${post}"/><rect x="${x-15}" y="${y-58}" width="30" height="6" fill="${I.coral}" opacity=".7"/>
+      <g transform="translate(${x} ${y-30})" fill="${I.teal}" opacity=".55"><ellipse cx="-4" cy="0" rx="6" ry="4.5" transform="rotate(-20 -4 0)"/><path d="M1 -1 V-20 q6 3 8 9" fill="none" stroke="${I.teal}" stroke-width="2.5" stroke-linecap="round"/></g></g></g>`;   /* a little note painted on each post says: I play */
     return `<g class="nohit">${t}</g>${p}`; };
   const BARNW='M-160 0 V-200 L-118 -290 L0 -340 L118 -290 L160 -200 V0z';
   P.barn=(x,y)=>`<g class="tap" data-react="boing" data-say="Barn!" transform="translate(${x} ${y})"><g class="anim">

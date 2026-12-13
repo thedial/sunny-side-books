@@ -1137,7 +1137,7 @@ const PENTA=[523,587,659,784,880,1047,1175,1319,1568,1760];
 let strumPost=null;
 function playPost(g){ const n=+g.dataset.n, night=(BOOK.pages[cur]||{}).scene==='night', f=PENTA[n%PENTA.length]*(night?.5:1);
   animate(g.querySelector('.anim'),'wiggle',500); if(night) tone(f,f,.9,'sine',.1); else tone(f,f,.5,'triangle',.13);
-  const c=['#ea5d48','#1f7f7c','#eaa83a','#3a2244'][n%4];
+  const c=(night?['#f4cf7e','#f58f7c','#5fa59b','#fbf3df']:['#ea5d48','#1f7f7c','#eaa83a','#3a2244'])[n%4];
   addFx(`<g transform="translate(${+g.dataset.x} ${+g.dataset.y})"><g class="fxfloat" style="--dx:${rnd(-30,30)|0}px;--dy:-140px;--r:${rnd(-20,20)|0}deg"><ellipse cx="-10" cy="0" rx="13" ry="10" transform="rotate(-20 -10 0)" fill="${c}"/><path d="M1 -2 V-46 q14 6 18 20" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round"/></g></g>`,1500); }
 $('stage').addEventListener('pointermove',e=>{ if(!strumPost||!e.buttons&&e.pointerType==='mouse') return; const p=document.elementFromPoint(e.clientX,e.clientY)?.closest('.post'); if(p&&p!==strumPost){ strumPost=p; playPost(p); } });
 addEventListener('pointerup',()=>{ strumPost=null; }); addEventListener('pointercancel',()=>{ strumPost=null; });
