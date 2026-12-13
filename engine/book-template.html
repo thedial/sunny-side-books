@@ -86,6 +86,7 @@ button:focus-visible{outline:4px solid var(--red);outline-offset:3px}
 .fxfloat{animation:fxfloat 2.6s ease-in-out forwards}@keyframes fxfloat{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
 .fxring{transform-box:fill-box;transform-origin:50% 50%;animation:fxring 1.4s ease-out forwards}@keyframes fxring{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
 .fxjump{animation:fxjump 1.2s ease-in-out forwards}@keyframes fxjump{0%{transform:translate(0,0) rotate(-40deg);opacity:1}50%{transform:translate(70px,-150px) rotate(0)}100%{transform:translate(140px,0) rotate(40deg);opacity:0}}
+.fxpeekQ{animation:fxpeekQ 1.3s ease-in-out forwards}@keyframes fxpeekQ{0%,100%{transform:translateY(112px)}22%,75%{transform:translateY(0)}}
 .fxpeek{animation:fxpeek 2.4s ease-in-out forwards}@keyframes fxpeek{0%,100%{transform:translateY(60px)}25%,75%{transform:translateY(0)}}
 .doorL,.doorR{transform-box:fill-box;animation:door 2.6s ease-in-out forwards}.doorL{transform-origin:0% 50%}.doorR{transform-origin:100% 50%}
 @keyframes door{0%,100%{transform:scaleX(1)}20%,80%{transform:scaleX(.12)}}
@@ -740,9 +741,7 @@ const REACT={
       <g class="doorL"><rect x="-70" y="-150" width="70" height="150" fill="#b8402b" stroke="#f4ead2" stroke-width="9"/><path d="M-70 -150 L0 0 M0 -150 L-70 0" stroke="#f4ead2" stroke-width="7"/></g>
       <g class="doorR"><rect x="0" y="-150" width="70" height="150" fill="#b8402b" stroke="#f4ead2" stroke-width="9"/><path d="M70 -150 L0 0 M0 -150 L70 0" stroke="#f4ead2" stroke-width="7"/></g></g>`,2700);
     later(()=>bubble(x+60,y-200,'Squeak!'),600); },
-  hay:(x,y)=>{ addFx(`<g transform="translate(${x+20} ${y-80})"><g class="fxpeek"><circle r="26" fill="#a7a3a0" ${S(4)}/><circle cx="-16" cy="-22" r="11" fill="#a7a3a0" ${S(4)}/><circle cx="16" cy="-22" r="11" fill="#a7a3a0" ${S(4)}/>
-      <circle cx="-8" cy="-4" r="4" fill="${OUT}"/><circle cx="8" cy="-4" r="4" fill="${OUT}"/></g></g><rect x="${x-80}" y="${y-90}" width="160" height="90" rx="20" fill="#f0c34f" ${S(6)}/>`,2500);
-    later(()=>bubble(x+40,y-150,'Squeak!'),500); },
+  hay:(x,y)=>addFx(`<g transform="translate(${x+10} ${y-104})"><g class="fxpeekQ">${CRIT.mouse(0,0,1)}</g></g><g class="nohit">${P.hay(x,y)}</g>`,1500),   // a mouse pops up behind a copy of the bale, in whatever look the bale is drawn
   hen:(x,y)=>{ let s=''; for(let k=0;k<3;k++) s+=`<g transform="translate(${x} ${y-80})"><path class="fxfloat" style="--dx:${rnd(-100,100)|0}px;--dy:${rnd(-120,-40)|0}px;--r:${rnd(-180,180)|0}deg" d="M0 0 q10 -20 4 -36 q-10 16 -4 36z" fill="#fff" ${S(3)}/></g>`; addFx(s,2700); },
   pig:(x,y)=>{ let s=''; for(let k=0;k<6;k++) s+=`<circle class="fxsplat" style="--dx:${rnd(-120,120)|0}px;--dy:${rnd(-90,10)|0}px" cx="${x}" cy="${y-30}" r="${rnd(8,16)|0}" fill="#7a5133"/>`; addFx(s,1000); },
   duck:(x,y)=>{ let s=''; for(let k=0;k<7;k++) s+=`<circle class="fxsplat" style="--dx:${rnd(-110,110)|0}px;--dy:${rnd(-120,-20)|0}px" cx="${x}" cy="${y-30}" r="${rnd(6,12)|0}" fill="#8fd3f4" stroke="#fff" stroke-width="3"/>`; addFx(s,1000); },
@@ -1115,7 +1114,7 @@ function burst(x,y,text,fill='#f6c84c',ink='#d0452f',size=54,owner){ const w=Mat
   for(let i=0;i<24;i++){ const a=i/24*Math.PI*2, r=i%2?0.8:1.1; pts.push(`${(Math.cos(a)*w/2*r).toFixed(0)},${(Math.sin(a)*h/2*r).toFixed(0)}`); }
   const g=addFx(`<g transform="translate(${x} ${y}) rotate(${rnd(-7,7)|0})"><g class="pop"><polygon points="${pts.join(' ')}" fill="${fill}" ${S(6)}/>
     <text class="bubble" y="${size*.36}" text-anchor="middle" font-size="${size}" fill="${ink}" stroke="${OUT}" stroke-width="2.5" paint-order="stroke">${text}</text></g></g>`,BURST_MS); popOnly(g,owner,{x:x-w*.55,y:y-h*.55,width:w*1.1,height:h*1.1}); }
-const SFXWORD={barn:['CREAK!',-400],cloud:['PITTER-PAT!',60],pond:['SPLASH!',-110],tree:['RUSTLE!',-420],pine:['RUSTLE!',-380],flower:['POP!',-150],hay:['SQUEAK!',-150],
+const SFXWORD={barn:['CREAK!',-400],cloud:['PITTER-PAT!',60],pond:['SPLASH!',-110],tree:['RUSTLE!',-420],pine:['RUSTLE!',-380],flower:['POP!',-150],hay:['SQUEAK!',-290],
   sun:['HELLO!',150],hive:['BZZZ!',-300],coral:['BLUB!',-220],kelp:['SWISH!',-360],clam:['SNAP!',-120],cabbage:['CRUNCH!',-140],carrot:['CRUNCH!',-120]};
 /* counting: tap each animal of a kind and it gets a number */
 const PLURAL={cookie:'COOKIES',stocking:'STOCKINGS',snowman:'SNOWMEN',xmasTree:'TREES',turkey:'TURKEYS',carrot:'CARROTS',pumpkin:'PUMPKINS',pie:'PIES',person:'OF US',pig:'PIGS',hen:'HENS',chick:'CHICKS',duck:'DUCKS',cow:'COWS',fish:'FISH',crab:'CRABS',jelly:'JELLYFISH',beeBig:'BEES',butterfly:'BUTTERFLIES',frog:'FROGS',clam:'CLAMS',
@@ -1161,7 +1160,7 @@ $('stage').addEventListener('pointerdown',e=>{
   const a=g.querySelector('.anim'); const actor=g.closest('.actor'); const who=actor&&actor.dataset.who, ax=actor?+actor.dataset.ax:800, ay=actor?+actor.dataset.ay:600;
   const hid=g.closest('[data-hide]'); if(hid && !hid.dataset.done){ hid.dataset.done=1; animate(a,'peekUp',2300); if(SOUND[who]) SOUND[who]();
     burst(ax,ay-(+hid.dataset.h||180)-120,hid.dataset.hide,'#8fd3c4','#1d1a17',58); const sp=$('hunt').querySelector('[data-h="1"]'); if(sp) sp.classList.add('got'); later(()=>sfx.fanfare(),300); return; }
-  animate(a,g.dataset.react||'boing',1100);
+  if(who!=='hay') animate(a,g.dataset.react||'boing',1100);   // the hay's copy covers it while the mouse peeks; a bounce underneath would show at the edges
   if(SOUND[who]) SOUND[who](); else if(g.dataset.sfx) sfx[g.dataset.sfx]();
   if(REACT[who]) REACT[who](ax,ay);
   if(SFXWORD[who]) burst(ax+(who==='sun'?-200:0), ay+SFXWORD[who][1], SFXWORD[who][0]);
