@@ -1,0 +1,630 @@
+{
+ "id": "2026-12-12-merry-christmas-farm",
+ "series": "Sunny Side Farm",
+ "title": "Merry Christmas, Farm!",
+ "made": "2026-12-12",
+ "status": "approved",
+ "start": "cover",
+ "coverView": "80 330 1300 900",
+ "pages": {
+  "cover": {
+   "scene": "yard",
+   "season": "winter",
+   "text": "<b>Merry Christmas, Farm!</b><br>A Sunny Side Farm story for Christmas",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "grownup1",
+     "x": 560,
+     "y": 960,
+     "s": 0.9
+    },
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 720,
+     "y": 975,
+     "s": 1
+    },
+    {
+     "who": "person",
+     "slot": "grownup2",
+     "x": 880,
+     "y": 960,
+     "s": 0.9
+    },
+    {
+     "who": "siblings",
+     "slot": "siblings",
+     "x": 290,
+     "y": 945,
+     "gap": 110,
+     "w": 290,
+     "s": 0.85
+    },
+    {
+     "who": "snowman",
+     "x": 1030,
+     "y": 975,
+     "s": 1
+    },
+    {
+     "who": "xmasTree",
+     "x": 1230,
+     "y": 985,
+     "s": 0.9
+    }
+   ],
+   "next": "p1"
+  },
+  "p1": {
+   "scene": "yard",
+   "season": "winter",
+   "text": "Snow, snow, snow! {kid} and {grownup1} build a snowman. [siblings: And {siblings} help too!] Tap the snowman!",
+   "actors": [
+    {
+     "who": "snowman",
+     "x": 800,
+     "y": 975,
+     "s": 1.1
+    },
+    {
+     "who": "person",
+     "slot": "grownup1",
+     "x": 440,
+     "y": 960,
+     "s": 0.9
+    },
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 1050,
+     "y": 975,
+     "s": 1
+    },
+    {
+     "who": "siblings",
+     "slot": "siblings",
+     "x": 1390,
+     "y": 945,
+     "gap": 110,
+     "w": 300,
+     "s": 0.85
+    }
+   ],
+   "find": [
+    [
+     "ladybug"
+    ]
+   ],
+   "next": "p2"
+  },
+  "p2": {
+   "scene": "barn",
+   "text": "The animals are cozy in the barn. Somebody is hiding in the hay. Lift it and say Merry Christmas!",
+   "actors": [
+    {
+     "who": "cow",
+     "x": 430,
+     "y": 955,
+     "s": 0.85
+    },
+    {
+     "who": "wreath",
+     "x": 1100,
+     "y": 560,
+     "s": 1
+    }
+   ],
+   "flaps": [
+    {
+     "type": "hay",
+     "x": 800,
+     "y": 970,
+     "w": 250,
+     "h": 150,
+     "hide": {
+      "who": "pig",
+      "s": 0.75,
+      "dx": -6
+     },
+     "say": "It's Pig! Merry Christmas, Pig!",
+     "peek": "OINK OINK!"
+    }
+   ],
+   "find": [
+    [
+     "ladybug"
+    ],
+    [
+     "snail"
+    ]
+   ],
+   "next": "p3"
+  },
+  "p3": {
+   "scene": "meadow",
+   "season": "winter",
+   "text": "Time for the Christmas tree! What should {kid} do first? Twinkly lights, or sugar cookies?",
+   "actors": [
+    {
+     "who": "pine",
+     "x": 520,
+     "y": 940,
+     "s": 1
+    },
+    {
+     "who": "pine",
+     "x": 760,
+     "y": 950,
+     "s": 1.2
+    },
+    {
+     "who": "pine",
+     "x": 1000,
+     "y": 940,
+     "s": 1
+    },
+    {
+     "who": "person",
+     "slot": "grownup1",
+     "x": 260,
+     "y": 960,
+     "s": 0.9
+    },
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 1300,
+     "y": 975,
+     "s": 1
+    }
+   ],
+   "choice": {
+    "options": [
+     {
+      "label": "Twinkly lights",
+      "go": "c1",
+      "scene": "yard",
+      "season": "winter",
+      "view": "500 650 600 375",
+      "actors": [
+       {
+        "who": "lights",
+        "x": 800,
+        "y": 900,
+        "s": 1.4
+       }
+      ]
+     },
+     {
+      "label": "Sugar cookies",
+      "go": "c2",
+      "scene": "barn",
+      "view": "500 650 600 375",
+      "actors": [
+       {
+        "who": "cookie",
+        "x": 690,
+        "y": 930,
+        "s": 1.2
+       },
+       {
+        "who": "cookie",
+        "x": 800,
+        "y": 940,
+        "s": 1.2
+       },
+       {
+        "who": "cookie",
+        "x": 910,
+        "y": 930,
+        "s": 1.2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "c1": {
+   "scene": "yard",
+   "season": "winter",
+   "text": "{kid} helps hang the twinkly lights on the tree. Blink, blink, <b>twinkle!</b> The whole yard glows.",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "grownup1",
+     "x": 400,
+     "y": 960,
+     "s": 0.9
+    },
+    {
+     "who": "xmasTree",
+     "x": 800,
+     "y": 975,
+     "s": 1.3
+    },
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 1160,
+     "y": 975,
+     "s": 1
+    }
+   ],
+   "find": [
+    [
+     "ladybug"
+    ]
+   ],
+   "next": "p4"
+  },
+  "c2": {
+   "scene": "barn",
+   "text": "{kid} and {grownup1} make sugar cookies. Roll, roll, cut! One, two, three cookies. <b>Yum!</b>",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "grownup1",
+     "x": 420,
+     "y": 960,
+     "s": 0.9
+    },
+    {
+     "who": "table",
+     "x": 820,
+     "y": 975
+    },
+    {
+     "who": "cookie",
+     "x": 990,
+     "y": 825,
+     "s": 1.3
+    },
+    {
+     "who": "cookie",
+     "x": 820,
+     "y": 825,
+     "s": 1.3
+    },
+    {
+     "who": "cookie",
+     "x": 650,
+     "y": 825,
+     "s": 1.3
+    },
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 1180,
+     "y": 975,
+     "s": 1
+    }
+   ],
+   "find": [
+    [
+     "ladybug"
+    ],
+    [
+     "caterpillar"
+    ]
+   ],
+   "next": "p4"
+  },
+  "p4": {
+   "scene": "yard",
+   "season": "winter",
+   "text": "Everyone comes to the Christmas tree! [pet: {pet} smells the tree.] Tap everyone and count!",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "grownup1",
+     "x": 250,
+     "y": 960,
+     "s": 0.9
+    },
+    {
+     "who": "person",
+     "slot": "grownup2",
+     "x": 410,
+     "y": 960,
+     "s": 0.9
+    },
+    {
+     "who": "xmasTree",
+     "x": 700,
+     "y": 975,
+     "s": 1.2
+    },
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 1000,
+     "y": 975,
+     "s": 1
+    },
+    {
+     "who": "siblings",
+     "slot": "siblings",
+     "x": 1250,
+     "y": 935,
+     "gap": 110,
+     "w": 300,
+     "s": 0.85
+    },
+    {
+     "who": "pet",
+     "slot": "pet",
+     "x": 1470,
+     "y": 975,
+     "s": 0.65
+    }
+   ],
+   "find": [
+    [
+     "ladybug",
+     1235,
+     625
+    ]
+   ],
+   "next": "p5"
+  },
+  "p5": {
+   "scene": "barn",
+   "text": "Look, presents by the tree! One, two, three. Who is inside? Lift the lids and see!",
+   "actors": [
+    {
+     "who": "hen",
+     "x": 300,
+     "y": 950,
+     "s": 0.8
+    },
+    {
+     "who": "xmasTree",
+     "x": 1460,
+     "y": 975,
+     "s": 0.9
+    }
+   ],
+   "flaps": [
+    {
+     "type": "box",
+     "x": 520,
+     "y": 970,
+     "w": 220,
+     "h": 170,
+     "hide": {
+      "who": "bunny",
+      "s": 0.7
+     },
+     "say": "It's Bunny! Merry Christmas!",
+     "peek": "SURPRISE!"
+    },
+    {
+     "type": "box",
+     "x": 800,
+     "y": 970,
+     "w": 220,
+     "h": 170,
+     "hide": {
+      "who": "duck",
+      "s": 0.7
+     },
+     "say": "It's Duck! Quack, quack!",
+     "peek": "SURPRISE!"
+    },
+    {
+     "type": "box",
+     "x": 1080,
+     "y": 970,
+     "w": 220,
+     "h": 170,
+     "hide": {
+      "who": "chick",
+      "s": 0.7
+     },
+     "say": "It's Chick! Peep, peep!",
+     "peek": "SURPRISE!"
+    }
+   ],
+   "find": [
+    [
+     "ladybug"
+    ],
+    [
+     "caterpillar"
+    ]
+   ],
+   "next": "p6"
+  },
+  "p6": {
+   "scene": "yard",
+   "season": "winter",
+   "text": "Knock, knock! Somebody is behind the barn door. Who is it? Lift the flap and see!",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 720,
+     "y": 975,
+     "s": 1
+    },
+    {
+     "who": "wreath",
+     "x": 1000,
+     "y": 740,
+     "s": 0.6
+    }
+   ],
+   "flaps": [
+    {
+     "type": "door",
+     "x": 300,
+     "y": 730,
+     "w": 140,
+     "h": 150,
+     "hide": {
+      "who": "lovey",
+      "slot": "lovey",
+      "s": 0.42,
+      "dx": -10
+     },
+     "needs": "lovey",
+     "else": {
+      "hide": {
+       "who": "chick",
+       "s": 0.5,
+       "dx": -10
+      }
+     },
+     "say": "[lovey: Peekaboo! It's {lovey}! | Peekaboo! It's Chick!] Merry Christmas!",
+     "peek": "MERRY CHRISTMAS!"
+    }
+   ],
+   "find": [
+    [
+     "ladybug"
+    ]
+   ],
+   "next": "p7"
+  },
+  "p7": {
+   "scene": "night",
+   "season": "winter",
+   "text": "It's Christmas Eve. The stars come out and the snow glows. Time to get sleepy.",
+   "actors": [
+    {
+     "who": "xmasTree",
+     "x": 400,
+     "y": 960,
+     "s": 1.2
+    },
+    {
+     "who": "person",
+     "slot": "grownup1",
+     "x": 900,
+     "y": 930,
+     "s": 0.85
+    },
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 1080,
+     "y": 940,
+     "s": 0.95
+    },
+    {
+     "who": "person",
+     "slot": "grownup2",
+     "x": 1260,
+     "y": 930,
+     "s": 0.85
+    }
+   ],
+   "find": [
+    [
+     "ladybug"
+    ]
+   ],
+   "next": "n1"
+  },
+  "n1": {
+   "scene": "night",
+   "season": "winter",
+   "text": "Into bed. Who is snuggled under the blanket? Lift it and say goodnight!",
+   "actors": [
+    {
+     "who": "person",
+     "slot": "grownup1",
+     "x": 330,
+     "y": 930,
+     "s": 0.85
+    }
+   ],
+   "flaps": [
+    {
+     "type": "blanket",
+     "x": 860,
+     "y": 960,
+     "w": 440,
+     "h": 120,
+     "hide": [
+      {
+       "who": "person",
+       "slot": "kid",
+       "s": 0.7,
+       "dx": -70,
+       "dy": 5
+      },
+      {
+       "who": "lovey",
+       "slot": "lovey",
+       "s": 0.65,
+       "dx": 100,
+       "dy": -10
+      }
+     ],
+     "peek": "GOODNIGHT!",
+     "say": "Goodnight, {kid}!"
+    }
+   ],
+   "find": [
+    [
+     "ladybug"
+    ]
+   ],
+   "next": "end"
+  },
+  "end": {
+   "scene": "night",
+   "season": "winter",
+   "text": "<b>The End.</b> Goodnight, snowman. [pet: Goodnight, {pet}.] [siblings: Goodnight, {siblings}.] Merry Christmas, {kid}.",
+   "actors": [
+    {
+     "who": "snowman",
+     "x": 1250,
+     "y": 960,
+     "s": 0.9
+    },
+    {
+     "who": "person",
+     "slot": "grownup1",
+     "x": 480,
+     "y": 930,
+     "s": 0.85
+    },
+    {
+     "who": "person",
+     "slot": "kid",
+     "x": 640,
+     "y": 940,
+     "s": 0.95
+    },
+    {
+     "who": "person",
+     "slot": "grownup2",
+     "x": 800,
+     "y": 930,
+     "s": 0.85
+    },
+    {
+     "who": "pet",
+     "slot": "pet",
+     "x": 980,
+     "y": 940,
+     "s": 0.75
+    },
+    {
+     "who": "siblings",
+     "slot": "siblings",
+     "x": 250,
+     "y": 930,
+     "gap": 100,
+     "w": 260,
+     "s": 0.75
+    }
+   ],
+   "end": true
+  }
+ }
+}

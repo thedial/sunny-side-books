@@ -16,7 +16,9 @@ One JSON file per book. The engine (`engine/`) draws everything from the drawing
     } } }
 ```
 Actors available: hen, chick, egg, crackedEgg, nest, cow, pig, duck, frog, owl, bunny, rock, potato, cabbage, carrot, scarecrow,
-tree, pine, flower, mushroom, cloud, hay, barn, sun, plus the bugs (caterpillar, ladybug, snail). Coordinates: 1600 x 1000 page, ground near y 900-960.
+tree, pine, flower, mushroom, cloud, hay, barn, sun, turkey, pumpkin, pie, table, plus the bugs (caterpillar, ladybug, snail).
+The turkey is a farm friend, never food: keep it off the table. `table` is a long harvest table (top at y - 150) to set pie, pumpkin and carrot actors on.
+`"season": "fall"` on a page (or a choice option) turns the scene's trees red and gold and drops falling leaves (in every look, so a Fantasy or Robots page still reads as autumn); a tree actor takes it as `"args": [1, "", "fall"]`. Coordinates: 1600 x 1000 page, ground near y 900-960.
 Every "go" and "next" must point at a page that exists, and every path must reach an "end" page.
 
 ## Painted backgrounds (optional)
